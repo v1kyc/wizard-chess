@@ -1,0 +1,15 @@
+{
+  "title": "Wizard Chess",
+  "newGame": "New Game",
+  "settings": "Settings",
+  "language": "Language",
+  "aiLevel": "AI Level",
+  "play": "Play",
+  "resign": "Resign",
+  "draw": "Offer Draw",
+  "check": "Check",
+  "checkmate": "Checkmate",
+  "stalemate": "Stalemate",
+  "whiteToMove": "White to move",
+  "blackToMove": "Black to move"
+}

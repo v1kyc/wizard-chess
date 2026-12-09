@@ -1,0 +1,13 @@
+:root {
+  --bg: #1a1a1a;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+}
