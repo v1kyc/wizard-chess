@@ -1,1 +1,1 @@
-export { Chess } from 'chess.js'
+export { Chess } from "chess.js";
