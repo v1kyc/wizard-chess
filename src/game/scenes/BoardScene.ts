@@ -1,9 +1,12 @@
 import Phaser from "phaser";
 import { config } from "../../config";
 import { Chess } from "../../chess";
+import { type Square } from "chess.js";
 
 export class BoardScene extends Phaser.Scene {
   chessGame = new Chess();
+  pieces!: Phaser.GameObjects.Container;
+  selected: Square | null = null;
 
   constructor() {
     super("BoardScene");
@@ -11,8 +14,7 @@ export class BoardScene extends Phaser.Scene {
 
   create(): void {
     // BOARD
-    const { squareSize, squareNum, bgColor, lightSquare, darkSquare } =
-      config.board;
+    const { squareSize, squareNum, bgColor, lightSquare, darkSquare } = config.board;
     this.cameras.main.setBackgroundColor(bgColor);
 
     for (let row = 0; row < squareNum; row++) {
@@ -23,8 +25,32 @@ export class BoardScene extends Phaser.Scene {
         this.add.rectangle(x, y, squareSize, squareSize, color).setOrigin(0);
       }
     }
+    this.pieces = this.add.container();
+    this.drawPieces();
+    this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
+      const col = Math.floor(pointer.x / squareSize);
+      const row = Math.floor(pointer.y / squareSize);
+      if (col < 0 || col > 7 || row < 0 || row > 7) return;
+
+      const square = ("abcdefgh"[col] + (8 - row)) as Square;
+      const from = this.selected;
+      const legal =
+        from && this.chessGame.moves({ square: from, verbose: true }).some((m) => m.to === square);
+
+      if (from && legal) {
+        this.chessGame.move({ from, to: square, promotion: "q" });
+        this.selected = null;
+        this.drawPieces();
+      } else {
+        this.selected = square;
+      }
+    });
+  }
+  drawPieces(): void {
     // FIGURES
     const chessBoard = this.chessGame.board();
+    const { squareSize, lightSquare, darkSquare } = config.board;
+    this.pieces.removeAll(true);
 
     for (let row = 0; row < chessBoard.length; row++) {
       for (let col = 0; col < chessBoard[row].length; col++) {
@@ -32,14 +58,19 @@ export class BoardScene extends Phaser.Scene {
         const y = row * squareSize + squareSize / 2;
         const piece = chessBoard[row][col];
         const color = piece?.color === "w" ? lightSquare : darkSquare;
+        const contrast = color ^ lightSquare ^ darkSquare;
 
         if (piece) {
-          this.add
+          const circle = this.add
             .circle(x, y, squareSize * 0.3, color)
-            .setStrokeStyle(
-              squareSize * 0.04,
-              color ^ lightSquare ^ darkSquare,
-            );
+            .setStrokeStyle(squareSize * 0.04, contrast);
+          const label = this.add
+            .text(x, y, piece?.type.toUpperCase(), {
+              color: `#${contrast.toString(16).padStart(6, "0")}`,
+              font: "bold 2.5rem Arial",
+            })
+            .setOrigin(0.5);
+          this.pieces.add([circle, label]);
         }
       }
     }
