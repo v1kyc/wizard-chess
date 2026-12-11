@@ -30,9 +30,9 @@ export class BoardScene extends Phaser.Scene {
     this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
       const col = Math.floor(pointer.x / squareSize);
       const row = Math.floor(pointer.y / squareSize);
-      if (col < 0 || col > 7 || row < 0 || row > 7) return;
+      if (col < 0 || col >= squareNum || row < 0 || row >= squareNum) return;
 
-      const square = ("abcdefgh"[col] + (8 - row)) as Square;
+      const square = ("abcdefgh"[col] + (squareNum - row)) as Square;
       const from = this.selected;
       const legal =
         from && this.chessGame.moves({ square: from, verbose: true }).some((m) => m.to === square);
@@ -41,8 +41,12 @@ export class BoardScene extends Phaser.Scene {
         this.chessGame.move({ from, to: square, promotion: "q" });
         this.selected = null;
         this.drawPieces();
-      } else {
+      } else if (square === from) {
+        this.selected = null;
+      } else if (this.chessGame.get(square)?.color === this.chessGame.turn()) {
         this.selected = square;
+      } else {
+        this.selected = null;
       }
     });
   }
