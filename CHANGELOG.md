@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-11
+
+### Fixed
+
+- Board bounds and rank numbers derived from the board size in config
+- Only pieces of the side to move can be selected; clicking the selected piece again deselects it
+
 ## [0.2.0] - 2026-12-10
 
 ### Added
@@ -23,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/v1kyc/wizard-chess/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/v1kyc/wizard-chess/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/v1kyc/wizard-chess/releases/tag/v0.1.0
