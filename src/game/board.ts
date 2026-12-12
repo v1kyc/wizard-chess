@@ -1,11 +1,10 @@
-import type { Square } from "chess.js";
+import { cellToSquare, squareToCell, type Square } from "../chess";
 import { config } from "../config";
 
-const { squareSize, squareNum } = config.board;
+const { squareSize } = config.board;
 
 export function squareToXY(square: Square) {
-  const col = "abcdefgh".indexOf(square[0]);
-  const row = squareNum - Number(square[1]);
+  const { row, col } = squareToCell(square);
   return {
     x: col * squareSize + squareSize / 2,
     y: row * squareSize + squareSize / 2,
@@ -13,9 +12,5 @@ export function squareToXY(square: Square) {
 }
 
 export function xyToSquare(x: number, y: number): Square | null {
-  const col = Math.floor(x / squareSize);
-  const row = Math.floor(y / squareSize);
-  if (col < 0 || col >= squareNum || row < 0 || row >= squareNum) return null;
-
-  return ("abcdefgh"[col] + (squareNum - row)) as Square;
+  return cellToSquare(Math.floor(y / squareSize), Math.floor(x / squareSize));
 }
