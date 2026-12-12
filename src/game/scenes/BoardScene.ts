@@ -2,10 +2,12 @@ import Phaser from "phaser";
 import { config } from "../../config";
 import { Chess } from "../../chess";
 import { type Square } from "chess.js";
+import { squareToXY, xyToSquare } from "../board";
 
 export class BoardScene extends Phaser.Scene {
   chessGame = new Chess();
   pieces!: Phaser.GameObjects.Container;
+  hints!: Phaser.GameObjects.Graphics;
   selected: Square | null = null;
 
   constructor() {
@@ -26,29 +28,33 @@ export class BoardScene extends Phaser.Scene {
       }
     }
     this.pieces = this.add.container();
+    this.hints = this.add.graphics();
+    this.hints.alpha = 0.7;
     this.drawPieces();
     this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
-      const col = Math.floor(pointer.x / squareSize);
-      const row = Math.floor(pointer.y / squareSize);
-      if (col < 0 || col >= squareNum || row < 0 || row >= squareNum) return;
-
-      const square = ("abcdefgh"[col] + (squareNum - row)) as Square;
+      const square = xyToSquare(pointer.x, pointer.y);
+      if (!square) return;
       const from = this.selected;
       const legal =
         from && this.chessGame.moves({ square: from, verbose: true }).some((m) => m.to === square);
 
       if (from && legal) {
         this.chessGame.move({ from, to: square, promotion: "q" });
-        this.selected = null;
+        this.setSelected(null);
         this.drawPieces();
       } else if (square === from) {
-        this.selected = null;
+        this.setSelected(null);
       } else if (this.chessGame.get(square)?.color === this.chessGame.turn()) {
-        this.selected = square;
+        this.setSelected(square);
       } else {
-        this.selected = null;
+        this.setSelected(null);
       }
     });
+  }
+  setSelected(square: Square | null): void {
+    this.selected = square;
+    this.hints.clear();
+    this.drawHints();
   }
   drawPieces(): void {
     // FIGURES
@@ -78,5 +84,17 @@ export class BoardScene extends Phaser.Scene {
         }
       }
     }
+  }
+  drawHints(): void {
+    if (!this.selected) return;
+    const { squareSize, hint } = config.board;
+    const moves = this.chessGame.moves({ square: this.selected, verbose: true });
+
+    moves.forEach((move) => {
+      const square = move.to;
+      const pos = squareToXY(square);
+      this.hints.fillStyle(hint);
+      this.hints.fillCircle(pos.x, pos.y, squareSize * 0.2);
+    });
   }
 }

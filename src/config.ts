@@ -5,6 +5,7 @@ export const config = {
     bgColor: "#2d2d2d",
     lightSquare: 0xefefef,
     darkSquare: 0x090909,
+    hint: 0x666666,
   },
   sprite: {
     frameSize: 256,
