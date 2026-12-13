@@ -7,6 +7,7 @@ export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
+  statusText!: Phaser.GameObjects.Text;
   selected: Square | null = null;
 
   constructor() {
@@ -32,6 +33,16 @@ export class BoardScene extends Phaser.Scene {
     this.pieces = this.add.container();
     this.hints = this.add.graphics();
     this.hints.alpha = 0.7;
+    const centre = (squareNum * squareSize) / 2;
+    this.statusText = this.add
+      .text(centre, centre, "", {
+        font: "bold 5rem Arial",
+        color: Phaser.Display.Color.IntegerToColor(lightSquare).rgba,
+        stroke: Phaser.Display.Color.IntegerToColor(darkSquare).rgba,
+        strokeThickness: 8,
+      })
+      .setOrigin(0.5)
+      .setVisible(false);
     this.drawPieces();
     this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
       const square = xyToSquare(pointer.x, pointer.y);
@@ -94,20 +105,7 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   drawStatus(): void {
-    const gameStatus = this.gameState.status();
-    if (gameStatus === "playing" || gameStatus === "check") return;
-
-    const { squareSize, squareNum, lightSquare, darkSquare } = config.board;
-    const centre = (squareNum * squareSize) / 2;
-    const fill = Phaser.Display.Color.IntegerToColor(lightSquare).rgba;
-    const stroke = Phaser.Display.Color.IntegerToColor(darkSquare).rgba;
-    this.add
-      .text(centre, centre, gameStatus, {
-        font: "bold 5rem Arial",
-        color: fill,
-        stroke: stroke,
-        strokeThickness: 8,
-      })
-      .setOrigin(0.5);
+    const status = this.gameState.status();
+    this.statusText.setText(status).setVisible(status !== "playing" && status !== "check");
   }
 }
