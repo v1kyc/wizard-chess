@@ -3,12 +3,13 @@
   import Phaser from "phaser";
   import { BoardScene } from "../game/scenes/BoardScene";
   import { config } from "../config";
+  import { squareNum } from "../chess";
 
   let canvasDiv: HTMLDivElement;
   let game: Phaser.Game | null = null;
 
   onMount(() => {
-    const { squareSize, squareNum } = config.board;
+    const { squareSize } = config.board;
     const size = squareSize * squareNum;
 
     game = new Phaser.Game({

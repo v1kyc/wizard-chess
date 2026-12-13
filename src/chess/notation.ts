@@ -1,8 +1,6 @@
 import type { Square } from "chess.js";
-import { config } from "../config";
-
-const { squareNum } = config.board;
 const files = "abcdefgh";
+export const squareNum = files.length;
 
 export function isInBounds(row: number, col: number): boolean {
   return row >= 0 && row < squareNum && col >= 0 && col < squareNum;

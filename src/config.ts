@@ -1,7 +1,6 @@
 export const config = {
   board: {
     squareSize: 128,
-    squareNum: 8,
     bgColor: "#2d2d2d",
     lightSquare: 0xefefef,
     darkSquare: 0x090909,

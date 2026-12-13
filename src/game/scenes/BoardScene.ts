@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { config } from "../../config";
-import { GameState, type Square } from "../../chess";
+import { GameState, squareNum, type Square } from "../../chess";
 import { squareToXY, xyToSquare } from "../board";
 
 export class BoardScene extends Phaser.Scene {
@@ -19,7 +19,7 @@ export class BoardScene extends Phaser.Scene {
     this.selected = null;
 
     // BOARD
-    const { squareSize, squareNum, bgColor, lightSquare, darkSquare } = config.board;
+    const { squareSize, bgColor, lightSquare, darkSquare } = config.board;
     this.cameras.main.setBackgroundColor(bgColor);
 
     for (let row = 0; row < squareNum; row++) {

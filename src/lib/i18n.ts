@@ -1,18 +1,10 @@
 import type { Config } from '../config'
+import en from '../locales/en.json'
 
-const localeCache = new Map<string, Record<string, string>>()
+const locales: Record<Config['locale']['default'], Record<string, string>> = { en }
 
-export async function loadLocale(locale: Config['locale']['default']): Promise<Record<string, string>> {
-  if (localeCache.has(locale)) {
-    return localeCache.get(locale)!
-  }
-  const response = await fetch(`/locales/${locale}.json`)
-  if (!response.ok) {
-    throw new Error(`Failed to load locale: ${locale}`)
-  }
-  const strings = await response.json()
-  localeCache.set(locale, strings)
-  return strings
+export function loadLocale(locale: Config['locale']['default']): Record<string, string> {
+  return locales[locale]
 }
 
 export function t(strings: Record<string, string>, key: string): string {
