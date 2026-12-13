@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-13
+
+### Changed
+
+- The deploy workflow runs the type check before tests and build
+- Board size is fixed at 8 (derived from the file letters) and is no longer a config setting
+- Locale strings are bundled with the app instead of fetched at runtime
+
+### Added
+
+- Tests for the pixel and square conversion
+
+### Removed
+
+- A test that only checked chess.js itself
+
 ## [0.4.0] - 2026-12-13
 
 ### Added
@@ -59,7 +75,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.4.1...HEAD
+[0.4.1]: https://github.com/v1kyc/wizard-chess/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/v1kyc/wizard-chess/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/v1kyc/wizard-chess/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/v1kyc/wizard-chess/compare/v0.2.1...v0.3.0
