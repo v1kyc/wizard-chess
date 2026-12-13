@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-13
+
+### Added
+
+- Result text in the middle of the board when the game ends (checkmate, stalemate, draw)
+
+### Fixed
+
+- The result text is one object that shows and hides, so it no longer stacks up or stays after a drawn position continues
+
 ## [0.3.1] - 2026-12-12
 
 ### Changed
@@ -49,7 +59,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/v1kyc/wizard-chess/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/v1kyc/wizard-chess/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/v1kyc/wizard-chess/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/v1kyc/wizard-chess/compare/v0.2.0...v0.2.1
