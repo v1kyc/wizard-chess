@@ -41,6 +41,7 @@ export class BoardScene extends Phaser.Scene {
       if (from && this.gameState.move(from, square)) {
         this.setSelected(null);
         this.drawPieces();
+        this.drawStatus();
       } else if (square !== from && this.gameState.canSelect(square)) {
         this.setSelected(square);
       } else {
@@ -73,7 +74,7 @@ export class BoardScene extends Phaser.Scene {
             .setStrokeStyle(squareSize * 0.04, contrast);
           const label = this.add
             .text(x, y, piece?.type.toUpperCase(), {
-              color: `#${contrast.toString(16).padStart(6, "0")}`,
+              color: `${Phaser.Display.Color.IntegerToColor(contrast).rgba}`,
               font: "bold 2.5rem Arial",
             })
             .setOrigin(0.5);
@@ -91,5 +92,22 @@ export class BoardScene extends Phaser.Scene {
       this.hints.fillStyle(hint);
       this.hints.fillCircle(pos.x, pos.y, squareSize * 0.2);
     });
+  }
+  drawStatus(): void {
+    const gameStatus = this.gameState.status();
+    if (gameStatus === "playing" || gameStatus === "check") return;
+
+    const { squareSize, squareNum, lightSquare, darkSquare } = config.board;
+    const centre = (squareNum * squareSize) / 2;
+    const fill = Phaser.Display.Color.IntegerToColor(lightSquare).rgba;
+    const stroke = Phaser.Display.Color.IntegerToColor(darkSquare).rgba;
+    this.add
+      .text(centre, centre, gameStatus, {
+        font: "bold 5rem Arial",
+        color: fill,
+        stroke: stroke,
+        strokeThickness: 8,
+      })
+      .setOrigin(0.5);
   }
 }
