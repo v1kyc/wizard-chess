@@ -31,7 +31,10 @@ export class BoardScene extends Phaser.Scene {
     const board = this.add.graphics();
     squares.forEach((square) => {
       board.fillStyle(isLightSquare(square) ? lightSquare : darkSquare);
-      board.fillPoints(squareCorners(square) as Phaser.Math.Vector2[], true);
+      const corners = squareCorners(square).map(
+        ({ x, y }) => new Phaser.Math.Vector2(x, y),
+      );
+      board.fillPoints(corners, true);
     });
     this.pieces = this.add.container();
     this.hints = this.add.graphics();
