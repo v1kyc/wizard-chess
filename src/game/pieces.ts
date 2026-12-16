@@ -1,8 +1,7 @@
 import Phaser from "phaser";
 import { config } from "../config";
 import type { Color, PieceSymbol } from "../chess";
-
-type Slot = { x: number; y: number; width: number; height: number };
+import type { Slot } from "./board";
 
 export function createPiece(
   scene: Phaser.Scene,

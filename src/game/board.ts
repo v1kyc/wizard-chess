@@ -22,6 +22,8 @@ export function squareCorners(square: Square) {
   ];
 }
 
+export type Slot = ReturnType<typeof pieceSlot>;
+
 export function pieceSlot(square: Square) {
   return { ...squareToXY(square), width: squareSize, height: squareSize };
 }
