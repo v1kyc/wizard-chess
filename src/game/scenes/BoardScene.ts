@@ -2,13 +2,16 @@ import Phaser from "phaser";
 import { config } from "../../config";
 import { GameState, squareNum, type Square } from "../../chess";
 import { squareToXY, xyToSquare } from "../board";
+import { t, loadLocale } from "../../lib/i18n";
 
 export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
-  statusText!: Phaser.GameObjects.Text;
   selected: Square | null = null;
+
+  locale!: ReturnType<typeof loadLocale>;
+  statusText!: Phaser.GameObjects.Text;
 
   constructor() {
     super("BoardScene");
@@ -17,6 +20,8 @@ export class BoardScene extends Phaser.Scene {
   create(): void {
     this.gameState = new GameState();
     this.selected = null;
+
+    this.locale = loadLocale(config.locale.default);
 
     // BOARD
     const { squareSize, bgColor, lightSquare, darkSquare } = config.board;
@@ -106,6 +111,9 @@ export class BoardScene extends Phaser.Scene {
   }
   drawStatus(): void {
     const status = this.gameState.status();
-    this.statusText.setText(status).setVisible(status !== "playing" && status !== "check");
+    const winner = this.gameState.turn() === "w" ? "black" : "white";
+    this.statusText
+      .setText(t(this.locale, status, { winner: t(this.locale, winner) }))
+      .setVisible(status !== "playing" && status !== "check");
   }
 }
