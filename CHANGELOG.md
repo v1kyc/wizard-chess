@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-16
+
+### Added
+
+- The result text names the winner on checkmate; result strings come from the locale file
+- Locale strings support {placeholders}
+
+### Fixed
+
+- Pieces can no longer be selected after the game ends
+- Clicks use world coordinates, so they stay correct when the camera moves
+
 ## [0.4.1] - 2026-12-13
 
 ### Changed
@@ -75,7 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.4.1...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.5.0...HEAD
+[0.5.0]: https://github.com/v1kyc/wizard-chess/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/v1kyc/wizard-chess/compare/v0.4.0...v0.4.1
 [0.4.0]: https://github.com/v1kyc/wizard-chess/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/v1kyc/wizard-chess/compare/v0.3.0...v0.3.1
