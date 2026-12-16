@@ -113,7 +113,11 @@ export class BoardScene extends Phaser.Scene {
   drawStatus(): void {
     const winner = this.gameState.turn() === "w" ? "black" : "white";
     this.statusText
-      .setText(t(this.locale, status, { winner: t(this.locale, winner) }))
+      .setText(
+        t(this.locale, this.gameState.status(), {
+          winner: t(this.locale, winner),
+        }),
+      )
       .setVisible(this.gameState.isOver());
   }
 }
