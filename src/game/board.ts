@@ -22,6 +22,10 @@ export function squareCorners(square: Square) {
   ];
 }
 
+export function pieceSlot(square: Square) {
+  return { ...squareToXY(square), width: squareSize, height: squareSize };
+}
+
 export function boardSize() {
   const size = squareNum * squareSize;
   return { width: size, height: size };

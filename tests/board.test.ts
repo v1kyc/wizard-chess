@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { boardCentre, boardSize, squareCorners, squareToXY, xyToSquare } from '../src/game/board'
+import { boardCentre, pieceSlot, boardSize, squareCorners, squareToXY, xyToSquare } from '../src/game/board'
 
 describe('board pixels', () => {
   it('squareCorners lists the four corners in drawing order', () => {
@@ -19,6 +19,10 @@ describe('board pixels', () => {
       const y = corners.reduce((sum, c) => sum + c.y, 0) / corners.length
       expect(xyToSquare(x, y)).toBe(square)
     }
+  })
+
+  it('pieceSlot is the square centre and a full square', () => {
+    expect(pieceSlot('a8')).toEqual({ x: 64, y: 64, width: 128, height: 128 })
   })
 
   it('boardSize and boardCentre cover the whole board', () => {

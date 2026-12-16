@@ -1,7 +1,8 @@
 import Phaser from "phaser";
 import { config } from "../../config";
 import { GameState, isLightSquare, squares, type Square } from "../../chess";
-import { boardCentre, squareCorners, squareToXY, xyToSquare } from "../board";
+import { boardCentre, pieceSlot, squareCorners, xyToSquare } from "../board";
+import { createPiece } from "../pieces";
 import { t, loadLocale } from "../../lib/i18n";
 
 export class BoardScene extends Phaser.Scene {
@@ -71,34 +72,22 @@ export class BoardScene extends Phaser.Scene {
   drawPieces(): void {
     // FIGURES
     const chessBoard = this.gameState.board();
-    const { squareSize, lightSquare, darkSquare } = config.board;
     this.pieces.removeAll(true);
 
     chessBoard.flat().forEach((piece) => {
       if (!piece) return;
-      const { x, y } = squareToXY(piece.square);
-      const color = piece.color === "w" ? lightSquare : darkSquare;
-      const contrast = color ^ lightSquare ^ darkSquare;
-      const circle = this.add
-        .circle(x, y, squareSize * 0.3, color)
-        .setStrokeStyle(squareSize * 0.04, contrast);
-      const label = this.add
-        .text(x, y, piece.type.toUpperCase(), {
-          color: `${Phaser.Display.Color.IntegerToColor(contrast).rgba}`,
-          font: "bold 2.5rem Arial",
-        })
-        .setOrigin(0.5);
-      this.pieces.add([circle, label]);
+      this.pieces.add(createPiece(this, piece, pieceSlot(piece.square)));
     });
   }
   drawHints(): void {
     if (!this.selected) return;
-    const { squareSize, hint } = config.board;
+    const { hint } = config.board;
+    const { hintRadius } = config.placeholder;
 
     this.gameState.legalTargets(this.selected).forEach((square) => {
-      const pos = squareToXY(square);
+      const slot = pieceSlot(square);
       this.hints.fillStyle(hint);
-      this.hints.fillCircle(pos.x, pos.y, squareSize * 0.2);
+      this.hints.fillCircle(slot.x, slot.y, slot.width * hintRadius);
     });
   }
   drawStatus(): void {

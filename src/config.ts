@@ -6,6 +6,12 @@ export const config = {
     darkSquare: 0x090909,
     hint: 0x666666,
   },
+  placeholder: {
+    radius: 0.3,
+    border: 0.04,
+    hintRadius: 0.2,
+    fontSize: 0.3125,
+  },
   sprite: {
     frameSize: 256,
   },
