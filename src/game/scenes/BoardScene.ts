@@ -50,7 +50,8 @@ export class BoardScene extends Phaser.Scene {
       .setVisible(false);
     this.drawPieces();
     this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
-      const square = xyToSquare(pointer.x, pointer.y);
+      if (this.gameState.isOver()) return;
+      const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;
 
@@ -110,10 +111,9 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   drawStatus(): void {
-    const status = this.gameState.status();
     const winner = this.gameState.turn() === "w" ? "black" : "white";
     this.statusText
       .setText(t(this.locale, status, { winner: t(this.locale, winner) }))
-      .setVisible(status !== "playing" && status !== "check");
+      .setVisible(this.gameState.isOver());
   }
 }

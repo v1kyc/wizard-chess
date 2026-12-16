@@ -1,6 +1,7 @@
 import { Chess, type PieceSymbol, type Square } from "chess.js";
 
-export type GameStatus = "playing" | "check" | "checkmate" | "stalemate" | "draw";
+export type GameStatus =
+  "playing" | "check" | "checkmate" | "stalemate" | "draw";
 
 export interface MoveResult {
   from: Square;
@@ -57,6 +58,10 @@ export class GameState {
     if (this.chess.isStalemate()) return "stalemate";
     if (this.chess.isDraw()) return "draw";
     return this.chess.inCheck() ? "check" : "playing";
+  }
+
+  isOver(): boolean {
+    return this.status() !== "check" && this.status() !== "playing";
   }
 
   reset(fen?: string): void {
