@@ -25,26 +25,23 @@ export class BoardScene extends Phaser.Scene {
     this.locale = loadLocale(config.locale.default);
 
     // BOARD
-    const { bgColor, lightSquare, darkSquare } = config.board;
-    this.cameras.main.setBackgroundColor(bgColor);
+    const { bgColour } = config.board;
+    const { light, dark } = config.board.squares;
+    this.cameras.main.setBackgroundColor(bgColour);
 
     const board = this.add.graphics();
     squares.forEach((square) => {
-      board.fillStyle(isLightSquare(square) ? lightSquare : darkSquare);
-      const corners = squareCorners(square).map(
-        ({ x, y }) => new Phaser.Math.Vector2(x, y),
-      );
-      board.fillPoints(corners, true);
+      board.fillStyle(isLightSquare(square) ? light : dark);
+      board.fillPoints(this.squareToPoints(square), true);
     });
-    this.pieces = this.add.container();
     this.hints = this.add.graphics();
-    this.hints.alpha = 0.7;
+    this.pieces = this.add.container();
     const centre = boardCentre();
     this.statusText = this.add
       .text(centre.x, centre.y, "", {
         font: "bold 5rem Arial",
-        color: Phaser.Display.Color.IntegerToColor(lightSquare).rgba,
-        stroke: Phaser.Display.Color.IntegerToColor(darkSquare).rgba,
+        color: Phaser.Display.Color.IntegerToColor(light).rgba,
+        stroke: Phaser.Display.Color.IntegerToColor(dark).rgba,
         strokeThickness: 8,
       })
       .setOrigin(0.5)
@@ -69,8 +66,11 @@ export class BoardScene extends Phaser.Scene {
   }
   setSelected(square: Square | null): void {
     this.selected = square;
-    this.hints.clear();
     this.drawHints();
+  }
+  private squareToPoints(square: Square): Phaser.Math.Vector2[] {
+    const corners = squareCorners(square);
+    return corners.map((corner) => new Phaser.Math.Vector2(corner.x, corner.y));
   }
   drawPieces(): void {
     // FIGURES
@@ -83,15 +83,15 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   drawHints(): void {
+    this.hints.clear();
     if (!this.selected) return;
-    const { hint } = config.board;
-    const { hintRadius } = config.placeholder;
-
+    const hintCfg = config.board.hints;
+    this.hints.fillStyle(hintCfg.colour, hintCfg.alpha);
     this.gameState.legalTargets(this.selected).forEach((square) => {
-      const slot = pieceSlot(square);
-      this.hints.fillStyle(hint);
-      this.hints.fillCircle(slot.x, slot.y, slot.width * hintRadius);
+      this.hints.fillPoints(this.squareToPoints(square), true);
     });
+    this.hints.lineStyle(hintCfg.border, hintCfg.colour);
+    this.hints.strokePoints(this.squareToPoints(this.selected), true);
   }
   drawStatus(): void {
     this.statusText.setVisible(false);

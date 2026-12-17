@@ -8,10 +8,10 @@ export function createPiece(
   piece: { color: Color; type: PieceSymbol },
   slot: Slot,
 ): Phaser.GameObjects.Container {
-  const { lightSquare, darkSquare } = config.board;
+  const { light, dark } = config.board.squares;
   const { radius, border, fontSize } = config.placeholder;
-  const color = piece.color === "w" ? lightSquare : darkSquare;
-  const contrast = color ^ lightSquare ^ darkSquare;
+  const color = piece.color === "w" ? light : dark;
+  const contrast = color ^ light ^ dark;
   const circle = scene.add
     .circle(0, 0, slot.width * radius, color)
     .setStrokeStyle(slot.width * border, contrast);

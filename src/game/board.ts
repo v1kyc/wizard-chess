@@ -1,7 +1,7 @@
 import { cellToSquare, squareNum, squareToCell, type Square } from "../chess";
 import { config } from "../config";
 
-const { squareSize } = config.board;
+const squareSize = config.board.squares.size;
 
 export function squareToXY(square: Square) {
   const { row, col } = squareToCell(square);

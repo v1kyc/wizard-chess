@@ -1,15 +1,20 @@
 export const config = {
   board: {
-    squareSize: 128,
-    bgColor: "#2d2d2d",
-    lightSquare: 0xefefef,
-    darkSquare: 0x090909,
-    hint: 0x666666,
+    bgColour: "#2d2d2d",
+    squares: {
+      size: 128,
+      light: 0xefefef,
+      dark: 0x090909,
+    },
+    hints: {
+      colour: 0x777777,
+      alpha: 0.7,
+      border: 6,
+    },
   },
   placeholder: {
     radius: 0.3,
     border: 0.04,
-    hintRadius: 0.2,
     fontSize: 0.3125,
   },
   sprite: {
