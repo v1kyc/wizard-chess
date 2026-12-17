@@ -94,6 +94,8 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   drawStatus(): void {
+    this.statusText.setVisible(false);
+    if (!this.gameState.isOver()) return;
     const winner = this.gameState.turn() === "w" ? "black" : "white";
     this.statusText
       .setText(
@@ -101,6 +103,6 @@ export class BoardScene extends Phaser.Scene {
           winner: t(this.locale, winner),
         }),
       )
-      .setVisible(this.gameState.isOver());
+      .setVisible(true);
   }
 }
