@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-17
+
+### Added
+
+- Selection highlight: tint on legal target squares and a border around the selected square (colour, alpha and width in config).
+
+### Changed
+
+- All board pixel geometry moved to board.ts; pieces are built by a piece factory; board config regrouped (squares, hints).
+
+### Fixed
+
+- Status text is hidden again after a reset.
+
 ## [0.5.1] - 2026-12-16
 
 ### Fixed
@@ -54,9 +68,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.3.1] - 2026-12-12
 
 ### Changed
+
 - Game logic moved into a GameState module over chess.js; square-name helpers separated from pixel conversion
 
 ### Added
+
 - Unit tests for game state and notation
 - CI on pull requests: type check, tests and build
 
@@ -93,7 +109,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.5.1...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...HEAD
+[0.6.0]: https://github.com/v1kyc/wizard-chess/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/v1kyc/wizard-chess/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/v1kyc/wizard-chess/compare/v0.4.1...v0.5.0
 [0.4.1]: https://github.com/v1kyc/wizard-chess/compare/v0.4.0...v0.4.1
