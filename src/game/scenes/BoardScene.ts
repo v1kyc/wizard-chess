@@ -1,7 +1,8 @@
 import Phaser from "phaser";
 import { config } from "../../config";
-import { GameState, squareNum, type Square } from "../../chess";
-import { squareToXY, xyToSquare } from "../board";
+import { GameState, isLightSquare, squares, type Square } from "../../chess";
+import { boardCentre, pieceSlot, squareCorners, xyToSquare } from "../board";
+import { createPiece } from "../pieces";
 import { t, loadLocale } from "../../lib/i18n";
 
 export class BoardScene extends Phaser.Scene {
@@ -24,23 +25,23 @@ export class BoardScene extends Phaser.Scene {
     this.locale = loadLocale(config.locale.default);
 
     // BOARD
-    const { squareSize, bgColor, lightSquare, darkSquare } = config.board;
+    const { bgColor, lightSquare, darkSquare } = config.board;
     this.cameras.main.setBackgroundColor(bgColor);
 
-    for (let row = 0; row < squareNum; row++) {
-      for (let col = 0; col < squareNum; col++) {
-        const x = col * squareSize;
-        const y = row * squareSize;
-        const color = (row + col) % 2 === 0 ? lightSquare : darkSquare;
-        this.add.rectangle(x, y, squareSize, squareSize, color).setOrigin(0);
-      }
-    }
+    const board = this.add.graphics();
+    squares.forEach((square) => {
+      board.fillStyle(isLightSquare(square) ? lightSquare : darkSquare);
+      const corners = squareCorners(square).map(
+        ({ x, y }) => new Phaser.Math.Vector2(x, y),
+      );
+      board.fillPoints(corners, true);
+    });
     this.pieces = this.add.container();
     this.hints = this.add.graphics();
     this.hints.alpha = 0.7;
-    const centre = (squareNum * squareSize) / 2;
+    const centre = boardCentre();
     this.statusText = this.add
-      .text(centre, centre, "", {
+      .text(centre.x, centre.y, "", {
         font: "bold 5rem Arial",
         color: Phaser.Display.Color.IntegerToColor(lightSquare).rgba,
         stroke: Phaser.Display.Color.IntegerToColor(darkSquare).rgba,
@@ -74,40 +75,22 @@ export class BoardScene extends Phaser.Scene {
   drawPieces(): void {
     // FIGURES
     const chessBoard = this.gameState.board();
-    const { squareSize, lightSquare, darkSquare } = config.board;
     this.pieces.removeAll(true);
 
-    for (let row = 0; row < chessBoard.length; row++) {
-      for (let col = 0; col < chessBoard[row].length; col++) {
-        const x = col * squareSize + squareSize / 2;
-        const y = row * squareSize + squareSize / 2;
-        const piece = chessBoard[row][col];
-        const color = piece?.color === "w" ? lightSquare : darkSquare;
-        const contrast = color ^ lightSquare ^ darkSquare;
-
-        if (piece) {
-          const circle = this.add
-            .circle(x, y, squareSize * 0.3, color)
-            .setStrokeStyle(squareSize * 0.04, contrast);
-          const label = this.add
-            .text(x, y, piece?.type.toUpperCase(), {
-              color: `${Phaser.Display.Color.IntegerToColor(contrast).rgba}`,
-              font: "bold 2.5rem Arial",
-            })
-            .setOrigin(0.5);
-          this.pieces.add([circle, label]);
-        }
-      }
-    }
+    chessBoard.flat().forEach((piece) => {
+      if (!piece) return;
+      this.pieces.add(createPiece(this, piece, pieceSlot(piece.square)));
+    });
   }
   drawHints(): void {
     if (!this.selected) return;
-    const { squareSize, hint } = config.board;
+    const { hint } = config.board;
+    const { hintRadius } = config.placeholder;
 
     this.gameState.legalTargets(this.selected).forEach((square) => {
-      const pos = squareToXY(square);
+      const slot = pieceSlot(square);
       this.hints.fillStyle(hint);
-      this.hints.fillCircle(pos.x, pos.y, squareSize * 0.2);
+      this.hints.fillCircle(slot.x, slot.y, slot.width * hintRadius);
     });
   }
   drawStatus(): void {

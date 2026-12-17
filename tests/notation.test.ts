@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { cellToSquare, isInBounds, squareToCell } from '../src/chess'
+import { cellToSquare, isInBounds, isLightSquare, squareToCell } from '../src/chess'
 
 describe('notation', () => {
   it('round-trips all 64 squares', () => {
@@ -14,6 +14,16 @@ describe('notation', () => {
     expect(names.size).toBe(64)
     expect(cellToSquare(0, 0)).toBe('a8')
     expect(cellToSquare(7, 7)).toBe('h1')
+  })
+
+  it.each([
+    ['a1', false],
+    ['h1', true],
+    ['a8', true],
+    ['e4', true],
+    ['d4', false],
+  ] as const)('isLightSquare(%s) is %s', (square, light) => {
+    expect(isLightSquare(square)).toBe(light)
   })
 
   it.each([
