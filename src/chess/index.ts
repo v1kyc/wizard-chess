@@ -1,5 +1,5 @@
-export type { Color, PieceSymbol, Square } from "chess.js";
-export { GameState, type GameStatus, type MoveResult } from "./game-state";
+export type { Color, PieceSymbol, Square } from 'chess.js';
+export { GameState, type GameStatus, type MoveResult } from './game-state';
 export {
   cellToSquare,
   isInBounds,
@@ -7,4 +7,4 @@ export {
   squareNum,
   squareToCell,
   squares,
-} from "./notation";
+} from './notation';

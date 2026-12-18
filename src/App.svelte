@@ -1,5 +1,5 @@
 <script lang="ts">
-  import GameCanvas from './lib/GameCanvas.svelte'
+  import GameCanvas from './lib/GameCanvas.svelte';
 </script>
 
 <div id="app">

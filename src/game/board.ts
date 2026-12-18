@@ -1,5 +1,5 @@
-import { cellToSquare, squareNum, squareToCell, type Square } from "../chess";
-import { config } from "../config";
+import { cellToSquare, squareNum, squareToCell, type Square } from '../chess';
+import { config } from '../config';
 
 const squareSize = config.board.squares.size;
 

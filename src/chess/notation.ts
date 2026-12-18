@@ -1,5 +1,5 @@
-import type { Square } from "chess.js";
-const files = "abcdefgh";
+import type { Square } from 'chess.js';
+const files = 'abcdefgh';
 export const squareNum = files.length;
 
 export const squares = Array.from({ length: squareNum ** 2 }, (_, i) =>

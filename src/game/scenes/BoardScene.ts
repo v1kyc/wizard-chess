@@ -1,9 +1,9 @@
-import Phaser from "phaser";
-import { config } from "../../config";
-import { GameState, isLightSquare, squares, type Square } from "../../chess";
-import { boardCentre, pieceSlot, squareCorners, xyToSquare } from "../board";
-import { createPiece } from "../pieces";
-import { t, loadLocale } from "../../lib/i18n";
+import Phaser from 'phaser';
+import { config } from '../../config';
+import { GameState, isLightSquare, squares, type Square } from '../../chess';
+import { boardCentre, pieceSlot, squareCorners, xyToSquare } from '../board';
+import { createPiece } from '../pieces';
+import { t, loadLocale } from '../../lib/i18n';
 
 export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
@@ -15,7 +15,7 @@ export class BoardScene extends Phaser.Scene {
   statusText!: Phaser.GameObjects.Text;
 
   constructor() {
-    super("BoardScene");
+    super('BoardScene');
   }
 
   create(): void {
@@ -38,8 +38,8 @@ export class BoardScene extends Phaser.Scene {
     this.pieces = this.add.container();
     const centre = boardCentre();
     this.statusText = this.add
-      .text(centre.x, centre.y, "", {
-        font: "bold 5rem Arial",
+      .text(centre.x, centre.y, '', {
+        font: 'bold 5rem Arial',
         color: Phaser.Display.Color.IntegerToColor(light).rgba,
         stroke: Phaser.Display.Color.IntegerToColor(dark).rgba,
         strokeThickness: 8,
@@ -47,7 +47,7 @@ export class BoardScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setVisible(false);
     this.drawPieces();
-    this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
+    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (this.gameState.isOver()) return;
       const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
@@ -96,7 +96,7 @@ export class BoardScene extends Phaser.Scene {
   drawStatus(): void {
     this.statusText.setVisible(false);
     if (!this.gameState.isOver()) return;
-    const winner = this.gameState.turn() === "w" ? "black" : "white";
+    const winner = this.gameState.turn() === 'w' ? 'black' : 'white';
     this.statusText
       .setText(
         t(this.locale, this.gameState.status(), {

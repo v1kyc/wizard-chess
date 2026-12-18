@@ -1,7 +1,7 @@
-import Phaser from "phaser";
-import { config } from "../config";
-import type { Color, PieceSymbol } from "../chess";
-import type { Slot } from "./board";
+import Phaser from 'phaser';
+import { config } from '../config';
+import type { Color, PieceSymbol } from '../chess';
+import type { Slot } from './board';
 
 export function createPiece(
   scene: Phaser.Scene,
@@ -10,7 +10,7 @@ export function createPiece(
 ): Phaser.GameObjects.Container {
   const { light, dark } = config.board.squares;
   const { radius, border, fontSize } = config.placeholder;
-  const color = piece.color === "w" ? light : dark;
+  const color = piece.color === 'w' ? light : dark;
   const contrast = color ^ light ^ dark;
   const circle = scene.add
     .circle(0, 0, slot.width * radius, color)

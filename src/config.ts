@@ -1,6 +1,6 @@
 export const config = {
   board: {
-    bgColour: "#2d2d2d",
+    bgColour: '#2d2d2d',
     squares: {
       size: 128,
       light: 0xefefef,
@@ -21,13 +21,13 @@ export const config = {
     frameSize: 256,
   },
   animation: {
-    names: ["idle", "move", "attack", "shatter"],
+    names: ['idle', 'move', 'attack', 'shatter'],
   },
   ai: {
     levels: 5,
   },
   locale: {
-    default: "en",
+    default: 'en',
   },
 } as const;
 
