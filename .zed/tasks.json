@@ -1,0 +1,26 @@
+// Project tasks, run with "task: spawn" in the command palette.
+// Docs: https://zed.dev/docs/tasks
+[
+  {
+    "label": "dev server",
+    "command": "npm run dev",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always"
+  },
+  {
+    "label": "test",
+    "command": "npm test",
+    "reveal": "always"
+  },
+  {
+    "label": "check",
+    "command": "npm run check",
+    "reveal": "always"
+  },
+  {
+    "label": "build",
+    "command": "npm run build",
+    "reveal": "always"
+  }
+]
