@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
+### Added
+
+- Prettier (single quotes, semicolons, 100 columns) with `npm run format` and `npm run format:check`
+- CI and the deploy workflow fail on unformatted code
+- Zed project settings and tasks (dev server, test, check, build)
+
+### Changed
+
+- All code formatted with Prettier; the formatting commit is listed in `.git-blame-ignore-revs` so git blame skips it
+
 ## [0.6.0] - 2026-12-17
 
 ### Added
@@ -109,7 +121,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/v1kyc/wizard-chess/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/v1kyc/wizard-chess/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/v1kyc/wizard-chess/compare/v0.4.1...v0.5.0
