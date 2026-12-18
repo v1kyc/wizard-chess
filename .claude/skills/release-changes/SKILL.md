@@ -21,8 +21,9 @@ stop at the first failure.
 1. **Check state.** `git status -sb`, `git log --oneline -3`, `git config user.email`.
    - If the email is not a `@users.noreply.github.com` address, stop: GitHub rejects pushes
      that publish a private email (GH007). Ask the user to set the noreply address.
-2. **Test and build.** `npm test`, then `npm run build`. Stop if either fails and show the
-   failure. (`npm run check` has a known unrelated `vite.config.ts` error; do not gate on it.)
+2. **Format, test and build.** `npm run format:check`, `npm test`, then `npm run build`. Stop
+   if any fails and show the failure. For a format failure, tell the user to run
+   `npm run format`; do not format their files yourself. CI also runs `npm run check`.
 3. **Review.** Read `git diff HEAD` and every untracked file. Read the callers of anything
    changed. Report **real bugs only** (wrong behaviour, crashes, leaks), most severe first,
    with file and line. If there are bugs, tell the user before committing and wait for
