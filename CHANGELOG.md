@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-19
+
+### Added
+
+- Moved pieces slide to their new square; in castling the rook slides with the king
+- `castlingRook` helper with tests
+
+### Changed
+
+- Config: `animation.names` replaced by `animations.move` with the slide duration
+
 ## [0.6.1] - 2026-12-18
 
 ### Added
@@ -121,7 +132,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/v1kyc/wizard-chess/compare/v0.5.1...v0.6.0
 [0.5.1]: https://github.com/v1kyc/wizard-chess/compare/v0.5.0...v0.5.1
