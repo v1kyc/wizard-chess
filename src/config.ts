@@ -20,8 +20,11 @@ export const config = {
   sprite: {
     frameSize: 256,
   },
-  animation: {
-    names: ['idle', 'move', 'attack', 'shatter'],
+  animations: {
+    move: {
+      name: 'move',
+      duration: 250,
+    },
   },
   ai: {
     levels: 5,

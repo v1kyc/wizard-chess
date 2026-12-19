@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { config } from '../../config';
 import { GameState, isLightSquare, squares, type Square } from '../../chess';
-import { boardCentre, pieceSlot, squareCorners, xyToSquare } from '../board';
+import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
 
@@ -9,10 +9,12 @@ export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
+  statusText!: Phaser.GameObjects.Text;
+
+  pieceMap = new Map<Square, Phaser.GameObjects.Container>();
   selected: Square | null = null;
 
   locale!: ReturnType<typeof loadLocale>;
-  statusText!: Phaser.GameObjects.Text;
 
   constructor() {
     super('BoardScene');
@@ -52,11 +54,29 @@ export class BoardScene extends Phaser.Scene {
       const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;
+      const result = from ? this.gameState.move(from, square) : null;
 
-      if (from && this.gameState.move(from, square)) {
+      if (result) {
         this.setSelected(null);
-        this.drawPieces();
-        this.drawStatus();
+        const container = this.pieceMap.get(result.from);
+        if (!container) {
+          this.drawPieces();
+          this.drawStatus();
+        } else {
+          const destination = squareToXY(result.to);
+          this.pieces.bringToTop(container);
+          this.tweens.add({
+            targets: container,
+            x: destination.x,
+            y: destination.y,
+            duration: config.animations.move.duration,
+            ease: 'Sine.easeInOut',
+            onComplete: () => {
+              this.drawPieces();
+              this.drawStatus();
+            },
+          });
+        }
       } else if (square !== from && this.gameState.canSelect(square)) {
         this.setSelected(square);
       } else {
@@ -76,10 +96,13 @@ export class BoardScene extends Phaser.Scene {
     // FIGURES
     const chessBoard = this.gameState.board();
     this.pieces.removeAll(true);
+    this.pieceMap.clear();
 
     chessBoard.flat().forEach((piece) => {
       if (!piece) return;
-      this.pieces.add(createPiece(this, piece, pieceSlot(piece.square)));
+      const container = createPiece(this, piece, pieceSlot(piece.square));
+      this.pieces.add(container);
+      this.pieceMap.set(piece.square, container);
     });
   }
   drawHints(): void {
