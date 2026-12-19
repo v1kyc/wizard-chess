@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { cellToSquare, isInBounds, isLightSquare, squareToCell } from '../src/chess';
+import { castlingRook, cellToSquare, isInBounds, isLightSquare, squareToCell } from '../src/chess';
 
 describe('notation', () => {
   it('round-trips all 64 squares', () => {
@@ -24,6 +24,15 @@ describe('notation', () => {
     ['d4', false],
   ] as const)('isLightSquare(%s) is %s', (square, light) => {
     expect(isLightSquare(square)).toBe(light);
+  });
+
+  it.each([
+    ['g1', { from: 'h1', to: 'f1' }],
+    ['c1', { from: 'a1', to: 'd1' }],
+    ['g8', { from: 'h8', to: 'f8' }],
+    ['c8', { from: 'a8', to: 'd8' }],
+  ] as const)('castling king to %s moves the rook %o', (kingTo, rook) => {
+    expect(castlingRook(kingTo)).toEqual(rook);
   });
 
   it.each([

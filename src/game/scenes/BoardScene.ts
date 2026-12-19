@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { config } from '../../config';
-import { GameState, isLightSquare, squares, type Square } from '../../chess';
+import { GameState, castlingRook, isLightSquare, squares, type Square } from '../../chess';
 import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
@@ -63,18 +63,15 @@ export class BoardScene extends Phaser.Scene {
           this.drawPieces();
           this.drawStatus();
         } else {
-          const destination = squareToXY(result.to);
           this.pieces.bringToTop(container);
-          this.tweens.add({
-            targets: container,
-            x: destination.x,
-            y: destination.y,
-            duration: config.animations.move.duration,
-            ease: 'Sine.easeInOut',
-            onComplete: () => {
-              this.drawPieces();
-              this.drawStatus();
-            },
+          if (result.castling) {
+            const rook = castlingRook(result.to);
+            const rookContainer = this.pieceMap.get(rook.from);
+            if (rookContainer) this.slide(rookContainer, rook.to);
+          }
+          this.slide(container, result.to, () => {
+            this.drawPieces();
+            this.drawStatus();
           });
         }
       } else if (square !== from && this.gameState.canSelect(square)) {
@@ -82,6 +79,17 @@ export class BoardScene extends Phaser.Scene {
       } else {
         this.setSelected(null);
       }
+    });
+  }
+  private slide(container: Phaser.GameObjects.Container, to: Square, onComplete?: () => void) {
+    const { x, y } = squareToXY(to);
+    this.tweens.add({
+      targets: container,
+      x,
+      y,
+      duration: config.animations.move.duration,
+      ease: 'Sine.easeInOut',
+      onComplete,
     });
   }
   setSelected(square: Square | null): void {

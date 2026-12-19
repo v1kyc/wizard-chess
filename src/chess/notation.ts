@@ -19,6 +19,14 @@ export function squareToCell(square: Square) {
   return { row: squareNum - Number(square[1]), col: files.indexOf(square[0]) };
 }
 
+// The rook's squares for a castling king that ends on `kingTo` (g or c file).
+export function castlingRook(kingTo: Square): { from: Square; to: Square } {
+  const rank = kingTo[1];
+  return kingTo[0] === 'g'
+    ? { from: `h${rank}` as Square, to: `f${rank}` as Square }
+    : { from: `a${rank}` as Square, to: `d${rank}` as Square };
+}
+
 export function cellToSquare(row: number, col: number): Square | null {
   if (!isInBounds(row, col)) return null;
   return (files[col] + (squareNum - row)) as Square;
