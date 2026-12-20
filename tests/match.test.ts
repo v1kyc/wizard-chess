@@ -141,6 +141,17 @@ describe('Match', () => {
     expect(seen.errors).toHaveLength(1);
     expect(seen.ends).toEqual([]);
   });
+
+  it('reports an error, not an end, when onMove throws', async () => {
+    const white = new ScriptedPlayer([mv('e2', 'e4')], 'w');
+    const { match, seen } = setup(white, new ScriptedPlayer([], 'b'), {
+      onMove: () => Promise.reject(new Error('boom')),
+    });
+    match.start();
+    await flush();
+    expect(seen.errors).toHaveLength(1);
+    expect(seen.ends).toEqual([]);
+  });
 });
 
 describe('HumanPlayer', () => {

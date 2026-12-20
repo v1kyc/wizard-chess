@@ -62,7 +62,13 @@ export class Match {
         continue;
       }
       tries = 0;
-      await this.events?.onMove?.(result);
+      try {
+        await this.events?.onMove?.(result);
+      } catch (error) {
+        if (numOfSeenRuns !== this.runsCount) return;
+        this.events?.onError?.(error);
+        return;
+      }
       if (numOfSeenRuns !== this.runsCount) return;
     }
     this.events?.onEnd?.(this.state.status());
