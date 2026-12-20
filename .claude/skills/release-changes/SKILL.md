@@ -33,6 +33,13 @@ stop at the first failure.
 5. **Commit the change.** One Conventional Commits message (`feat:`, `fix:`, `refactor:`...)
    with the changed files staged by name. Then
    `npm version <patch|minor> --no-git-tag-version`.
+   - **Who is the author.** Work the user wrote: commit with the default git identity.
+     Work Claude wrote in this session: `git commit --author="Claude <noreply@anthropic.com>"`.
+     The committer stays the user's identity, so it reads "done by Claude, committed by the
+     user". No `Co-Authored-By` trailer is needed on those.
+   - If the uncommitted changes mix both, split them into one commit per author, staging by
+     file. If a single file mixes both, ask the user who gets it.
+   - The `chore: release X.Y.Z` commit in step 6 is always authored by the user.
 6. **Changelog.** Edit `CHANGELOG.md` (Keep a Changelog): add `## [X.Y.Z] - YYYY-MM-DD`
    under `## [Unreleased]` with `### Added` / `### Changed` / `### Fixed`, and update the
    compare links at the bottom (`[Unreleased]` -> `vX.Y.Z...HEAD`, new `[X.Y.Z]` line).
