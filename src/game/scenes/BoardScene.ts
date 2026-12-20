@@ -1,12 +1,24 @@
 import Phaser from 'phaser';
 import { config } from '../../config';
-import { GameState, castlingRook, isLightSquare, squares, type Square } from '../../chess';
+import {
+  GameState,
+  HumanPlayer,
+  Match,
+  castlingRook,
+  isLightSquare,
+  squares,
+  type MoveResult,
+  type Square,
+} from '../../chess';
 import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
 
 export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
+  match!: Match;
+  white = new HumanPlayer();
+  black = new HumanPlayer();
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
   statusText!: Phaser.GameObjects.Text;
@@ -21,7 +33,15 @@ export class BoardScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.gameState = new GameState();
+    this.white = new HumanPlayer();
+    this.black = new HumanPlayer();
+    this.match = new Match(this.white, this.black, {
+      onMove: (result) => this.animate(result),
+      onEnd: () => this.drawStatus(),
+      onError: (error) => console.error(error),
+    });
+    this.gameState = this.match.state;
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.match.stop());
     this.selected = null;
 
     this.locale = loadLocale(config.locale.default);
@@ -54,31 +74,37 @@ export class BoardScene extends Phaser.Scene {
       const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;
-      const result = from ? this.gameState.move(from, square) : null;
 
-      if (result) {
+      if (from && this.gameState.legalTargets(from).includes(square)) {
         this.setSelected(null);
-        const container = this.pieceMap.get(result.from);
-        if (!container) {
-          this.drawPieces();
-          this.drawStatus();
-        } else {
-          this.pieces.bringToTop(container);
-          if (result.castling) {
-            const rook = castlingRook(result.to);
-            const rookContainer = this.pieceMap.get(rook.from);
-            if (rookContainer) this.slide(rookContainer, rook.to);
-          }
-          this.slide(container, result.to, () => {
-            this.drawPieces();
-            this.drawStatus();
-          });
-        }
+        const player = this.gameState.turn() === 'w' ? this.white : this.black;
+        player.submit({ from, to: square });
       } else if (square !== from && this.gameState.canSelect(square)) {
         this.setSelected(square);
       } else {
         this.setSelected(null);
       }
+    });
+    this.match.start();
+  }
+  private animate(result: MoveResult): Promise<void> {
+    return new Promise((resolve) => {
+      const container = this.pieceMap.get(result.from);
+      if (!container) {
+        this.drawPieces();
+        resolve();
+        return;
+      }
+      this.pieces.bringToTop(container);
+      if (result.castling) {
+        const rook = castlingRook(result.to);
+        const rookContainer = this.pieceMap.get(rook.from);
+        if (rookContainer) this.slide(rookContainer, rook.to);
+      }
+      this.slide(container, result.to, () => {
+        this.drawPieces();
+        resolve();
+      });
     });
   }
   private slide(container: Phaser.GameObjects.Container, to: Square, onComplete?: () => void) {
