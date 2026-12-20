@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-20
+
+### Added
+
+- `Match` class that runs a game between two players (ask the side to move, apply the move, wait for the animation, repeat); stops cleanly and ignores late replies
+- `HumanPlayer`, which hands a move from the board clicks to the match
+- Tests for `Match` and `HumanPlayer`
+
+### Changed
+
+- The board scene plays through a `Match` with two human players; clicks during a slide are ignored because no move is requested then
+- README rewritten; the release skill documents who is the author of a commit
+
 ## [0.7.0] - 2026-12-19
 
 ### Added
@@ -132,7 +145,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/v1kyc/wizard-chess/compare/v0.5.1...v0.6.0
