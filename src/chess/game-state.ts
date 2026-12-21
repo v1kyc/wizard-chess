@@ -28,6 +28,10 @@ export class GameState {
     return this.chess.turn();
   }
 
+  fen(): string {
+    return this.chess.fen();
+  }
+
   legalTargets(square: Square): Square[] {
     const moves = this.chess.moves({ square, verbose: true });
     return [...new Set(moves.map((move) => move.to))];
@@ -37,9 +41,11 @@ export class GameState {
     return this.chess.get(square)?.color === this.chess.turn();
   }
 
-  move(from: Square, to: Square): MoveResult | null {
+  // A promotion piece other than q, r, b or n (or none) falls back to a queen.
+  move(from: Square, to: Square, promotion?: PieceSymbol): MoveResult | null {
     if (!this.legalTargets(from).includes(to)) return null;
-    const move = this.chess.move({ from, to, promotion: 'q' });
+    const piece = promotion && 'qrbn'.includes(promotion) ? promotion : 'q';
+    const move = this.chess.move({ from, to, promotion: piece });
     return {
       from,
       to,

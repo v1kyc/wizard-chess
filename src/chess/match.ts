@@ -52,7 +52,7 @@ export class Match {
         this.events?.onError?.(error);
         return;
       }
-      const result = this.state.move(move.from, move.to);
+      const result = this.state.move(move.from, move.to, move.promotion);
       if (!result) {
         tries++;
         if (tries === 3) {

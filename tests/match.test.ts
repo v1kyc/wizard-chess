@@ -133,6 +133,22 @@ describe('Match', () => {
     expect(white.asked + black.asked).toBe(0);
   });
 
+  it('passes the promotion piece from the move to the game', async () => {
+    const white = new ScriptedPlayer([{ from: 'a7', to: 'a8', promotion: 'n' }], 'w');
+    const { match, seen } = setup(
+      white,
+      new ScriptedPlayer([], 'b'),
+      {
+        onMove: () => match.stop(),
+      },
+      '4k3/P7/8/8/8/8/8/4K3 w - - 0 1',
+    );
+    match.start();
+    await flush();
+    expect(seen.moves).toBe(1);
+    expect(match.state.board()[0][0]?.type).toBe('n');
+  });
+
   it('reports an error, not an end, when nextMove rejects', async () => {
     const broken: Player = { nextMove: () => Promise.reject(new Error('boom')) };
     const { match, seen } = setup(broken, new ScriptedPlayer([], 'b'));
