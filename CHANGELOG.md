@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-21
+
+### Added
+
+- Computer opponent: you play white against Stockfish at a fixed level (skill 10, 400 ms per move)
+- Stockfish.js 19 (lite, single-threaded) bundled in `public/engine/` with its GPL licence and a notice
+- `Engine`, a singleton wrapper around the engine worker; searches run one at a time and a worker that fails to load is reported instead of hanging
+- `parseBestMove` and `EnginePlayer`, which plug the engine into `Match` like any other player
+- `GameState.fen()`, and `GameState.move` and `Match` accept a promotion piece (the engine can under-promote)
+- Tests for the engine (with a fake worker), the UCI parser, `EnginePlayer` and promotion
+
+### Changed
+
+- Clicks are ignored while it is the computer's turn
+
 ## [0.8.0] - 2026-12-20
 
 ### Added
@@ -145,7 +160,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/v1kyc/wizard-chess/compare/v0.6.0...v0.6.1
