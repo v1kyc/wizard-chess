@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-21
+
+### Changed
+
+- README describes the computer opponent, the new folders and the bundled Stockfish.js licence; the CI notes are shorter
+
 ## [0.9.0] - 2026-12-21
 
 ### Added
@@ -160,7 +166,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/v1kyc/wizard-chess/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/v1kyc/wizard-chess/compare/v0.6.1...v0.7.0
