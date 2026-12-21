@@ -7,18 +7,23 @@ import {
   castlingRook,
   isLightSquare,
   squares,
+  type Color,
   type MoveResult,
   type Square,
 } from '../../chess';
+import { Engine, EnginePlayer } from '../../engine';
 import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
 
+const HUMAN_COLOUR: Color = 'w';
+const ENGINE_SKILL = 10; // Stockfish "Skill Level", 0 to 20
+const ENGINE_MS = 400; // think time per move
+
 export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
   match!: Match;
-  white = new HumanPlayer();
-  black = new HumanPlayer();
+  human = new HumanPlayer();
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
   statusText!: Phaser.GameObjects.Text;
@@ -33,13 +38,22 @@ export class BoardScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.white = new HumanPlayer();
-    this.black = new HumanPlayer();
-    this.match = new Match(this.white, this.black, {
-      onMove: (result) => this.animate(result),
-      onEnd: () => this.drawStatus(),
-      onError: (error) => console.error(error),
-    });
+    this.human = new HumanPlayer();
+    const engine = Engine.get();
+    engine
+      .newGame()
+      .then(() => engine.setLevel(ENGINE_SKILL, ENGINE_MS))
+      .catch((error) => console.error(error));
+    const computer = new EnginePlayer(engine);
+    this.match = new Match(
+      HUMAN_COLOUR === 'w' ? this.human : computer,
+      HUMAN_COLOUR === 'w' ? computer : this.human,
+      {
+        onMove: (result) => this.animate(result),
+        onEnd: () => this.drawStatus(),
+        onError: (error) => console.error(error),
+      },
+    );
     this.gameState = this.match.state;
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.match.stop());
     this.selected = null;
@@ -70,15 +84,14 @@ export class BoardScene extends Phaser.Scene {
       .setVisible(false);
     this.drawPieces();
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      if (this.gameState.isOver()) return;
+      if (this.gameState.isOver() || this.gameState.turn() !== HUMAN_COLOUR) return;
       const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;
 
       if (from && this.gameState.legalTargets(from).includes(square)) {
         this.setSelected(null);
-        const player = this.gameState.turn() === 'w' ? this.white : this.black;
-        player.submit({ from, to: square });
+        this.human.submit({ from, to: square });
       } else if (square !== from && this.gameState.canSelect(square)) {
         this.setSelected(square);
       } else {
