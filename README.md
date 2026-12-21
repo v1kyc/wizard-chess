@@ -19,7 +19,7 @@
 
 ---
 
-Wizard Chess is at an early stage. The rules are in place and the game is playable, but the pieces are still placeholders (coloured circles with a letter). There is no computer opponent yet, so you move for both sides. There is no sound yet.
+Wizard Chess is at an early stage. The rules are in place and you can play against the computer (you are white, at a fixed level), but the pieces are still placeholders (coloured circles with a letter). There is no menu and no sound yet.
 
 ## What works today
 
@@ -32,12 +32,13 @@ Wizard Chess is at an early stage. The rules are in place and the game is playab
 | Pieces slide to their new square (250 ms); the rook slides with the king when castling | Done |
 | Rules via chess.js: castling, en passant, check, checkmate, stalemate, draws | Done |
 | Result shown in the middle of the board, for example "White won, by Checkmate" or "Draw by Stalemate" | Done |
-| Pawn promotion (always to a queen for now) | Done |
+| Pawn promotion (always to a queen for you; the computer may choose another piece) | Done |
+| Computer opponent: Stockfish 19 in a Web Worker, you play white at a fixed level | Done |
 | Promotion picker | Planned |
+| Choose your side and the difficulty (menu) | Planned |
 | Original piece art | Planned |
 | Film-style capture animations | Planned |
 | New Game button | Planned |
-| Computer opponent (Stockfish, with difficulty levels) | Planned |
 | More languages | Planned |
 
 ## Roadmap
@@ -48,7 +49,7 @@ No dates are set.
 - [ ] Film-style capture animations
 - [ ] Promotion picker
 - [ ] New Game button
-- [ ] Stockfish opponent with difficulty levels (five levels are already defined in `src/config.ts`)
+- [ ] Menu: choose your side (needs a board flip) and one of five difficulty levels
 - [ ] More languages (UI strings live in `src/locales/en.json`)
 
 ## Built with
@@ -62,7 +63,7 @@ No dates are set.
 | Chess rules | [chess.js](https://github.com/jhlywa/chess.js) |
 | Tests | [Vitest](https://vitest.dev/) |
 | Formatting | [Prettier](https://prettier.io/) |
-| Computer opponent | Stockfish (planned, not integrated yet) |
+| Computer opponent | [Stockfish.js](https://github.com/nmrugg/stockfish.js) 19, lite single-threaded build |
 
 ## Run it locally
 
@@ -78,7 +79,7 @@ Clone the repo and install the dependencies with npm. Then use these scripts:
 | `npm run format` | Format all files with Prettier |
 | `npm run format:check` | Check formatting without changing files |
 
-All tunables (square size, colours, hints, animation duration, AI levels, default locale) live in `src/config.ts`.
+Tunables (square size, colours, hints, animation duration, default locale) live in `src/config.ts`. The computer's side and level are constants at the top of `src/game/scenes/BoardScene.ts` until there is a menu.
 
 <details>
 <summary><strong>How the code is laid out</strong></summary>
@@ -88,14 +89,19 @@ src/config.ts            all tunables
 src/main.ts              entry point
 src/App.svelte           root component
 src/chess/               game-state.ts (GameState class over chess.js),
+                         match.ts (Match: runs a game between two players),
+                         players/human-player.ts,
                          notation.ts (square and cell helpers, castling rook),
                          index.ts
+src/engine/              engine.ts (Stockfish worker wrapper), engine-player.ts,
+                         uci.ts (reply parser), index.ts
 src/game/                board.ts (pixel geometry), pieces.ts (piece factory),
                          scenes/BoardScene.ts
 src/lib/                 GameCanvas.svelte (Phaser canvas wrapper), i18n.ts
 src/locales/en.json      UI strings
 tests/                   Vitest tests
 public/assets/           board/ and sprites/ (empty, for art)
+public/engine/           Stockfish.js files, with its licence and a notice
 .github/workflows/       ci.yml, deploy.yml
 ```
 
@@ -107,9 +113,11 @@ public/assets/           board/ and sprites/ (empty, for art)
 - **Set up blame once.** After cloning, run `git config blame.ignoreRevsFile .git-blame-ignore-revs` so `git blame` skips the one big formatting commit. GitHub does this for you.
 - **Commit messages** follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `chore:`).
 - **Changes** go in `CHANGELOG.md` ([Keep a Changelog](https://keepachangelog.com/)). Versions follow [semantic versioning](https://semver.org/), with tags like `v0.7.0`.
-- **What happens on push.** A push to `main` runs the format check, type check, tests and build, then deploys to GitHub Pages.
+- **Checks.** Pull requests run the format check, type check, tests and build.
 - **Editor setup.** Zed project settings and tasks are in `.zed/`. Phaser and Svelte agent skills for Claude Code are in `.claude/skills/`.
 
 ## Licence
 
 Wizard Chess is free software under the GNU General Public License, version 3 or later (GPL-3.0-or-later). See [LICENSE](LICENSE).
+
+The computer opponent is Stockfish.js 19 (c) 2026 Chess.com, LLC, based on [Stockfish](https://github.com/official-stockfish/Stockfish), under the GNU General Public License v3. The unmodified engine files, the licence text and a notice are in [`public/engine/`](public/engine/).
