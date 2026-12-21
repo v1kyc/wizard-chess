@@ -1,0 +1,80 @@
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+
+const sent: string[] = [];
+
+// Stands in for the Stockfish worker. Replies come in later ticks, like real worker messages.
+class FakeWorker {
+  onmessage: ((e: { data: string }) => void) | null = null;
+  onerror: ((e: { message: string }) => void) | null = null;
+  private goCount = 0;
+  postMessage(command: string): void {
+    sent.push(command);
+    if (command === 'uci') this.emit('uciok');
+    else if (command === 'isready') this.emit('readyok');
+    else if (command.startsWith('go ')) this.emit(`bestmove m${++this.goCount}`);
+  }
+  private emit(line: string): void {
+    setTimeout(() => this.onmessage?.({ data: line }), 0);
+  }
+}
+
+class BrokenWorker {
+  onmessage: unknown = null;
+  onerror: ((e: { message: string }) => void) | null = null;
+  constructor() {
+    setTimeout(() => this.onerror?.({ message: 'not found' }), 0);
+  }
+  postMessage(): void {}
+}
+
+async function freshEngine(worker: unknown) {
+  vi.resetModules();
+  vi.stubGlobal('Worker', worker);
+  const { Engine } = await import('../src/engine/engine');
+  return Engine.get();
+}
+
+beforeEach(() => {
+  sent.length = 0;
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe('Engine', () => {
+  it('is a singleton', async () => {
+    const engine = await freshEngine(FakeWorker);
+    const { Engine } = await import('../src/engine/engine');
+    expect(Engine.get()).toBe(engine);
+  });
+
+  it('gives each search its own answer when two overlap', async () => {
+    const engine = await freshEngine(FakeWorker);
+    const [first, second] = await Promise.all([
+      engine.bestMove('fen a', 10),
+      engine.bestMove('fen b', 10),
+    ]);
+    expect([first, second]).toEqual(['bestmove m1', 'bestmove m2']);
+  });
+
+  it('sends the position and the stored think time, and the skill level', async () => {
+    const engine = await freshEngine(FakeWorker);
+    await engine.setLevel(3, 123);
+    await engine.bestMove('some fen');
+    expect(sent).toContain('setoption name Skill Level value 3');
+    expect(sent).toContain('position fen some fen');
+    expect(sent).toContain('go movetime 123');
+  });
+
+  it('lets a call override the stored think time', async () => {
+    const engine = await freshEngine(FakeWorker);
+    await engine.setLevel(3, 123);
+    await engine.bestMove('some fen', 7);
+    expect(sent).toContain('go movetime 7');
+  });
+
+  it('rejects instead of hanging when the worker fails to load', async () => {
+    const engine = await freshEngine(BrokenWorker);
+    await expect(engine.bestMove('some fen')).rejects.toThrow('Engine worker failed');
+  });
+});
