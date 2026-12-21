@@ -1,0 +1,74 @@
+type Waiter = (line: string) => void;
+export class Engine {
+  private static instance: Engine | null = null;
+  static get(): Engine {
+    return (Engine.instance ??= new Engine());
+  }
+  private worker: Worker;
+  private ready: Promise<void>;
+  private waiters: Waiter[] = [];
+  private lastSearch: Promise<unknown> = Promise.resolve();
+  private moveTime = 500;
+  private constructor() {
+    this.worker = new Worker(`${import.meta.env.BASE_URL}engine/stockfish-19-lite-single.js`);
+    this.worker.onmessage = (e: MessageEvent<string>) => {
+      // copy to avoid skipping waiters when one removes itself
+      [...this.waiters].forEach((waiter) => {
+        waiter(e.data);
+      });
+    };
+    this.ready = new Promise<void>((resolve, reject) => {
+      this.worker.onerror = (e) => reject(new Error(`Engine worker failed: ${e.message}`));
+      this.init().then(resolve, reject);
+    });
+    this.ready.catch(() => {});
+  }
+  private async init(): Promise<void> {
+    let reply = this.waitFor((line) => line === 'uciok');
+    this.send('uci');
+    await reply;
+    reply = this.waitFor((line) => line === 'readyok');
+    this.send('isready');
+    await reply;
+  }
+  public async newGame() {
+    await this.ready;
+    this.send('ucinewgame');
+    const reply = this.waitFor((line) => line === 'readyok');
+    this.send('isready');
+    await reply;
+  }
+  public async setLevel(skill: number, ms: number) {
+    await this.ready;
+    this.send(`setoption name Skill Level value ${skill}`);
+    this.moveTime = ms;
+  }
+  public bestMove(fen: string, ms = this.moveTime): Promise<string> {
+    const run = this.lastSearch.then(() => this.search(fen, ms));
+    this.lastSearch = run.catch(() => {}); // a failed search must not block the next one
+    return run;
+  }
+  public stop() {
+    this.send('stop');
+  }
+  private async search(fen: string, ms: number): Promise<string> {
+    await this.ready;
+    const reply = this.waitFor((line) => line.startsWith('bestmove'));
+    this.send(`position fen ${fen}`);
+    this.send(`go movetime ${ms}`);
+    return reply;
+  }
+  private send(msg: string): void {
+    this.worker.postMessage(msg);
+  }
+  private waitFor(test: (line: string) => boolean): Promise<string> {
+    return new Promise((resolve) => {
+      const waiter: Waiter = (line) => {
+        if (!test(line)) return;
+        this.waiters = this.waiters.filter((w) => w !== waiter);
+        resolve(line);
+      };
+      this.waiters.push(waiter);
+    });
+  }
+}
