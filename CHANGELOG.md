@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-23
+
+### Fixed
+
+- A move clicked while the computer's piece is still sliding no longer clears your selection
+- The computer's first move uses the set level even if you move before the engine has loaded
+
 ## [0.9.1] - 2026-12-21
 
 ### Changed
@@ -166,7 +173,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/v1kyc/wizard-chess/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/v1kyc/wizard-chess/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/v1kyc/wizard-chess/compare/v0.7.0...v0.8.0
