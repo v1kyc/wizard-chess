@@ -73,6 +73,24 @@ describe('Engine', () => {
     expect(sent).toContain('go movetime 7');
   });
 
+  it('sets the level before a search that was asked for right after it', async () => {
+    const engine = await freshEngine(FakeWorker);
+    await Promise.all([engine.newGame(), engine.setLevel(3, 123), engine.bestMove('some fen')]);
+    expect(sent.indexOf('setoption name Skill Level value 3')).toBeLessThan(
+      sent.indexOf('position fen some fen'),
+    );
+    expect(sent).toContain('go movetime 123');
+  });
+
+  it('holds a new game and a new level until the running search is done', async () => {
+    const engine = await freshEngine(FakeWorker);
+    await Promise.all([engine.bestMove('some fen'), engine.newGame(), engine.setLevel(3, 123)]);
+    const go = sent.indexOf('go movetime 500');
+    expect(go).toBeGreaterThan(-1);
+    expect(sent.indexOf('ucinewgame')).toBeGreaterThan(go);
+    expect(sent.indexOf('setoption name Skill Level value 3')).toBeGreaterThan(go);
+  });
+
   it('rejects instead of hanging when the worker fails to load', async () => {
     const engine = await freshEngine(BrokenWorker);
     await expect(engine.bestMove('some fen')).rejects.toThrow('Engine worker failed');
