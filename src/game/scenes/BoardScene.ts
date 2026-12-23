@@ -40,10 +40,8 @@ export class BoardScene extends Phaser.Scene {
   create(): void {
     this.human = new HumanPlayer();
     const engine = Engine.get();
-    engine
-      .newGame()
-      .then(() => engine.setLevel(ENGINE_SKILL, ENGINE_MS))
-      .catch((error) => console.error(error));
+    engine.newGame().catch((error) => console.error(error));
+    engine.setLevel(ENGINE_SKILL, ENGINE_MS).catch((error) => console.error(error));
     const computer = new EnginePlayer(engine);
     this.match = new Match(
       HUMAN_COLOUR === 'w' ? this.human : computer,

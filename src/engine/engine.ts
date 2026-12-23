@@ -32,21 +32,28 @@ export class Engine {
     await reply;
   }
   public async newGame() {
-    await this.ready;
-    this.send('ucinewgame');
-    const reply = this.waitFor((line) => line === 'readyok');
-    this.send('isready');
-    await reply;
+    return this.q(async () => {
+      await this.ready;
+      this.send('ucinewgame');
+      const reply = this.waitFor((line) => line === 'readyok');
+      this.send('isready');
+      await reply;
+    });
   }
   public async setLevel(skill: number, ms: number) {
-    await this.ready;
-    this.send(`setoption name Skill Level value ${skill}`);
     this.moveTime = ms;
+    return this.q(async () => {
+      await this.ready;
+      this.send(`setoption name Skill Level value ${skill}`);
+    });
   }
-  public bestMove(fen: string, ms = this.moveTime): Promise<string> {
-    const run = this.lastSearch.then(() => this.search(fen, ms));
+  private q<T>(task: () => Promise<T>): Promise<T> {
+    const run = this.lastSearch.then(task);
     this.lastSearch = run.catch(() => {}); // a failed search must not block the next one
     return run;
+  }
+  public bestMove(fen: string, ms = this.moveTime): Promise<string> {
+    return this.q(() => this.search(fen, ms));
   }
   public stop() {
     this.send('stop');
