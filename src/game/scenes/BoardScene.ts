@@ -90,8 +90,7 @@ export class BoardScene extends Phaser.Scene {
       const from = this.selected;
 
       if (from && this.gameState.legalTargets(from).includes(square)) {
-        this.setSelected(null);
-        this.human.submit({ from, to: square });
+        if (this.human.submit({ from, to: square })) this.setSelected(null);
       } else if (square !== from && this.gameState.canSelect(square)) {
         this.setSelected(square);
       } else {
