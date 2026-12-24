@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-24
+
+### Added
+
+- New Game button above the board
+
+### Changed
+
+- The page is exactly as tall as the visible screen, with the board fitted under the button
+
+### Fixed
+
+- The game no longer waits forever when the engine crashes or stops answering: the search fails after at most 30 seconds (the error is only logged so far)
+
 ## [0.9.2] - 2026-12-23
 
 ### Fixed
@@ -173,7 +187,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.10.0...HEAD
+[0.10.0]: https://github.com/v1kyc/wizard-chess/compare/v0.9.2...v0.10.0
 [0.9.2]: https://github.com/v1kyc/wizard-chess/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/v1kyc/wizard-chess/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/v1kyc/wizard-chess/compare/v0.8.0...v0.9.0
