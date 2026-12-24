@@ -46,4 +46,8 @@
     flex: 1;
     min-height: 0;
   }
+  /* an inline canvas leaves a gap below it, which makes the page scroll */
+  div :global(canvas) {
+    display: block;
+  }
 </style>
