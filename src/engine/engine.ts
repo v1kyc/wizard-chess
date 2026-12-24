@@ -1,4 +1,4 @@
-type Waiter = (line: string) => void;
+type Waiter = { line: (line: string) => void; fail: (error: Error) => void };
 export class Engine {
   private static instance: Engine | null = null;
   static get(): Engine {
@@ -14,11 +14,16 @@ export class Engine {
     this.worker.onmessage = (e: MessageEvent<string>) => {
       // copy to avoid skipping waiters when one removes itself
       [...this.waiters].forEach((waiter) => {
-        waiter(e.data);
+        waiter.line(e.data);
       });
     };
     this.ready = new Promise<void>((resolve, reject) => {
-      this.worker.onerror = (e) => reject(new Error(`Engine worker failed: ${e.message}`));
+      this.worker.onerror = (e) => {
+        const error = new Error(`Engine worker failed: ${e.message}`);
+        reject(error);
+        this.waiters.forEach((w) => w.fail(error));
+        this.waiters = [];
+      };
       this.init().then(resolve, reject);
     });
     this.ready.catch(() => {});
@@ -69,12 +74,23 @@ export class Engine {
     this.worker.postMessage(msg);
   }
   private waitFor(test: (line: string) => boolean): Promise<string> {
-    return new Promise((resolve) => {
-      const waiter: Waiter = (line) => {
-        if (!test(line)) return;
-        this.waiters = this.waiters.filter((w) => w !== waiter);
-        resolve(line);
+    return new Promise((resolve, reject) => {
+      const waiter: Waiter = {
+        line: (line) => {
+          if (!test(line)) return;
+          clearTimeout(timer);
+          this.waiters = this.waiters.filter((w) => w !== waiter);
+          resolve(line);
+        },
+        fail: (error) => {
+          clearTimeout(timer);
+          reject(error);
+        },
       };
+      const timer = setTimeout(() => {
+        this.waiters = this.waiters.filter((w) => w !== waiter);
+        waiter.fail(new Error('The Engine timed out'));
+      }, 30_000);
       this.waiters.push(waiter);
     });
   }
