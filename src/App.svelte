@@ -2,16 +2,17 @@
   import GameCanvas from './lib/GameCanvas.svelte';
 </script>
 
-<div id="app">
+<main>
   <GameCanvas />
-</div>
+</main>
 
 <style>
-  #app {
+  main {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    min-height: 100vh;
+    height: 100dvh;
     margin: 0;
   }
 </style>

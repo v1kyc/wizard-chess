@@ -4,5 +4,6 @@
   "black": "Black",
   "checkmate": "{winner} won, by Checkmate",
   "stalemate": "Draw by Stalemate",
-  "draw": "It's a draw"
+  "draw": "It's a draw",
+  "newGame": "New Game"
 }

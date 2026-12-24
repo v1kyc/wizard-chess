@@ -3,6 +3,8 @@
   import Phaser from 'phaser';
   import { BoardScene } from '../game/scenes/BoardScene';
   import { boardSize } from '../game/board';
+  import { t, loadLocale } from './i18n';
+  import { config } from '../config';
 
   let canvasDiv: HTMLDivElement;
   let game: Phaser.Game | null = null;
@@ -27,13 +29,21 @@
     game?.destroy(true);
     game = null;
   });
+
+  const locale = loadLocale(config.locale.default);
+
+  function newGame() {
+    game?.scene.getScene('BoardScene').scene.restart();
+  }
 </script>
 
+<button onclick={newGame}>{t(locale, 'newGame')}</button>
 <div bind:this={canvasDiv}></div>
 
 <style>
   div {
-    width: 100vw;
-    height: 100vh;
+    width: 100%;
+    flex: 1;
+    min-height: 0;
   }
 </style>
