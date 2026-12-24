@@ -27,6 +27,21 @@ class BrokenWorker {
   postMessage(): void {}
 }
 
+// Loads fine but never answers a search.
+class HungWorker extends FakeWorker {
+  override postMessage(command: string): void {
+    if (!command.startsWith('go ')) super.postMessage(command);
+  }
+}
+
+// Loads fine, then crashes on the first search.
+class DyingWorker extends FakeWorker {
+  override postMessage(command: string): void {
+    if (command.startsWith('go ')) setTimeout(() => this.onerror?.({ message: 'crashed' }), 0);
+    else super.postMessage(command);
+  }
+}
+
 async function freshEngine(worker: unknown) {
   vi.resetModules();
   vi.stubGlobal('Worker', worker);
@@ -39,6 +54,7 @@ beforeEach(() => {
 });
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe('Engine', () => {
@@ -89,6 +105,19 @@ describe('Engine', () => {
     expect(go).toBeGreaterThan(-1);
     expect(sent.indexOf('ucinewgame')).toBeGreaterThan(go);
     expect(sent.indexOf('setoption name Skill Level value 3')).toBeGreaterThan(go);
+  });
+
+  it('rejects the running search when the worker dies', async () => {
+    const engine = await freshEngine(DyingWorker);
+    await expect(engine.bestMove('some fen')).rejects.toThrow('crashed');
+  });
+
+  it('gives up on a search that gets no answer for 30 seconds', async () => {
+    vi.useFakeTimers();
+    const engine = await freshEngine(HungWorker);
+    const result = expect(engine.bestMove('some fen')).rejects.toThrow('timed out');
+    await vi.advanceTimersByTimeAsync(31_000); // startup takes a few ms first
+    await result;
   });
 
   it('rejects instead of hanging when the worker fails to load', async () => {
