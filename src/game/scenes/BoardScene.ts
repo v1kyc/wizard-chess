@@ -165,8 +165,8 @@ export class BoardScene extends Phaser.Scene {
     const winner = this.gameState.turn() === 'w' ? 'black' : 'white';
     this.statusText
       .setText(
-        t(this.locale, this.gameState.status(), {
-          winner: t(this.locale, winner),
+        t(this.locale, `game.${this.gameState.status()}`, {
+          winner: t(this.locale, `color.${winner}`),
         }),
       )
       .setVisible(true);

@@ -1,11 +1,10 @@
 {
-  "title": "",
-  "white": "White",
-  "black": "Black",
-  "checkmate": "{winner} won, by Checkmate",
-  "stalemate": "Draw by Stalemate",
-  "draw": "It's a draw",
-  "newGame": "New Game",
-  "side": "Choose your side",
-  "difficulty": "Pick your opponent"
+  "menu.side": "Choose your side",
+  "menu.difficulty": "Pick your opponent",
+  "color.white": "White",
+  "color.black": "Black",
+  "game.new": "New Game",
+  "game.checkmate": "{winner} won, by Checkmate",
+  "game.stalemate": "Draw by Stalemate",
+  "game.draw": "It's a draw"
 }

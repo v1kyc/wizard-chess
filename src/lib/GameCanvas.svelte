@@ -42,7 +42,7 @@
   }
 </script>
 
-<button onclick={newGame}>{t(locale, 'newGame')}</button>
+<button onclick={newGame}>{t(locale, 'game.new')}</button>
 <div bind:this={canvasDiv}></div>
 
 <style>

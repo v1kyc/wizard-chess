@@ -13,19 +13,19 @@
 </script>
 
 <fieldset>
-  <legend>{t(locale, 'side')}</legend>
+  <legend>{t(locale, 'menu.side')}</legend>
   <label>
     <input type="radio" bind:group={side} value="w" />
-    {t(locale, 'white')}
+    {t(locale, 'color.white')}
   </label>
   <label>
     <input type="radio" bind:group={side} value="b" />
-    {t(locale, 'black')}
+    {t(locale, 'color.black')}
   </label>
 </fieldset>
 
 <fieldset>
-  <legend>{t(locale, 'difficulty')}</legend>
+  <legend>{t(locale, 'menu.difficulty')}</legend>
   {#each config.ai.levels as lvl, i}
     <label>
       <input type="radio" bind:group={level} value={i} />
@@ -34,7 +34,7 @@
   {/each}
 </fieldset>
 
-<button onclick={() => onstart({ side, level })}>{t(locale, 'newGame')}</button>
+<button onclick={() => onstart({ side, level })}>{t(locale, 'game.new')}</button>
 
 <style>
 </style>
