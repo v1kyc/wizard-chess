@@ -19,7 +19,7 @@
 
 ---
 
-Wizard Chess is at an early stage. The rules are in place and you can play against the computer (you are white, at a fixed level), but the pieces are still placeholders (coloured circles with a letter). There is no menu and no sound yet.
+Wizard Chess is at an early stage. The rules are in place and you can play against the computer, choosing your side and one of five levels, but the pieces are still placeholders (coloured circles with a letter). The board is not flipped when you play black, and there is no sound yet.
 
 ## What works today
 
@@ -33,10 +33,10 @@ Wizard Chess is at an early stage. The rules are in place and you can play again
 | Rules via chess.js: castling, en passant, check, checkmate, stalemate, draws | Done |
 | Result shown in the middle of the board, for example "White won, by Checkmate" or "Draw by Stalemate" | Done |
 | Pawn promotion (always to a queen for you; the computer may choose another piece) | Done |
-| Computer opponent: Stockfish 19 in a Web Worker, you play white at a fixed level | Done |
+| Computer opponent: Stockfish 19 in a Web Worker, five difficulty levels | Done |
 | New Game button | Done |
 | Promotion picker | Planned |
-| Choose your side and the difficulty (menu) | Planned |
+| Start menu: choose your side and the difficulty | Done |
 | Original piece art | Planned |
 | Film-style capture animations | Planned |
 | More languages | Planned |
@@ -49,7 +49,8 @@ No dates are set.
 - [ ] Film-style capture animations
 - [ ] Promotion picker
 - [x] New Game button
-- [ ] Menu: choose your side (needs a board flip) and one of five difficulty levels
+- [x] Menu: choose your side and one of five difficulty levels
+- [ ] Flip the board when you play black
 - [ ] More languages (UI strings live in `src/locales/en.json`)
 
 ## Built with
@@ -79,7 +80,7 @@ Clone the repo and install the dependencies with npm. Then use these scripts:
 | `npm run format` | Format all files with Prettier |
 | `npm run format:check` | Check formatting without changing files |
 
-Tunables (square size, colours, hints, animation duration, default locale) live in `src/config.ts`. The computer's side and level are constants at the top of `src/game/scenes/BoardScene.ts` until there is a menu.
+Tunables (square size, colours, hints, animation duration, default locale) live in `src/config.ts`. The five difficulty levels (Stockfish skill and think time) are in `config.ai.levels`.
 
 <details>
 <summary><strong>How the code is laid out</strong></summary>
@@ -97,7 +98,8 @@ src/engine/              engine.ts (Stockfish worker wrapper), engine-player.ts,
                          uci.ts (reply parser), index.ts
 src/game/                board.ts (pixel geometry), pieces.ts (piece factory),
                          scenes/BoardScene.ts
-src/lib/                 GameCanvas.svelte (Phaser canvas wrapper), i18n.ts
+src/lib/                 StartMenu.svelte, GameCanvas.svelte (Phaser canvas wrapper),
+                         options.ts (menu choice type), i18n.ts
 src/locales/en.json      UI strings
 tests/                   Vitest tests
 public/assets/           board/ and sprites/ (empty, for art)
