@@ -15,10 +15,7 @@ import { Engine, EnginePlayer } from '../../engine';
 import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
-
-const HUMAN_COLOUR: Color = 'w';
-const ENGINE_SKILL = 10; // Stockfish "Skill Level", 0 to 20
-const ENGINE_MS = 400; // think time per move
+import { type Options } from '../../lib/options';
 
 export class BoardScene extends Phaser.Scene {
   gameState!: GameState;
@@ -38,14 +35,16 @@ export class BoardScene extends Phaser.Scene {
   }
 
   create(): void {
+    const options: Options = this.registry.get('options');
     this.human = new HumanPlayer();
     const engine = Engine.get();
+    const { skill, ms } = config.ai.levels[options.level];
     engine.newGame().catch((error) => console.error(error));
-    engine.setLevel(ENGINE_SKILL, ENGINE_MS).catch((error) => console.error(error));
+    engine.setLevel(skill, ms).catch((error) => console.error(error));
     const computer = new EnginePlayer(engine);
     this.match = new Match(
-      HUMAN_COLOUR === 'w' ? this.human : computer,
-      HUMAN_COLOUR === 'w' ? computer : this.human,
+      options.side === 'w' ? this.human : computer,
+      options.side === 'w' ? computer : this.human,
       {
         onMove: (result) => this.animate(result),
         onEnd: () => this.drawStatus(),
@@ -82,7 +81,7 @@ export class BoardScene extends Phaser.Scene {
       .setVisible(false);
     this.drawPieces();
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
-      if (this.gameState.isOver() || this.gameState.turn() !== HUMAN_COLOUR) return;
+      if (this.gameState.isOver() || this.gameState.turn() !== options.side) return;
       const square = xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;

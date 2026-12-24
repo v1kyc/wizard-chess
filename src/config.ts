@@ -17,17 +17,19 @@ export const config = {
     border: 0.04,
     fontSize: 0.3125,
   },
-  sprite: {
-    frameSize: 256,
-  },
   animations: {
     move: {
-      name: 'move',
       duration: 250,
     },
   },
   ai: {
-    levels: 5,
+    levels: [
+      { key: 'level1', skill: 0, ms: 100 },
+      { key: 'level2', skill: 4, ms: 300 },
+      { key: 'level3', skill: 10, ms: 400 },
+      { key: 'level4', skill: 14, ms: 600 },
+      { key: 'level5', skill: 20, ms: 750 },
+    ],
   },
   locale: {
     default: 'en',

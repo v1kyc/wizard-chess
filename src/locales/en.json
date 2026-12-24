@@ -5,5 +5,7 @@
   "checkmate": "{winner} won, by Checkmate",
   "stalemate": "Draw by Stalemate",
   "draw": "It's a draw",
-  "newGame": "New Game"
+  "newGame": "New Game",
+  "side": "Choose your side",
+  "difficulty": "Pick your opponent"
 }

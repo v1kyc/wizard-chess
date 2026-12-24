@@ -5,7 +5,9 @@
   import { boardSize } from '../game/board';
   import { t, loadLocale } from './i18n';
   import { config } from '../config';
+  import type { Options } from './options';
 
+  let { options }: { options: Options } = $props();
   let canvasDiv: HTMLDivElement;
   let game: Phaser.Game | null = null;
 
@@ -21,6 +23,9 @@
       scale: {
         mode: Phaser.Scale.FIT,
         autoCenter: Phaser.Scale.CENTER_BOTH,
+      },
+      callbacks: {
+        preBoot: (game) => game.registry.set('options', options),
       },
     });
   });

@@ -1,9 +1,16 @@
 <script lang="ts">
   import GameCanvas from './lib/GameCanvas.svelte';
+  import StartMenu from './lib/StartMenu.svelte';
+  import { type Options } from './lib/options';
+  let options = $state<Options | null>(null);
 </script>
 
 <main>
-  <GameCanvas />
+  {#if options}
+    <GameCanvas {options} />
+  {:else}
+    <StartMenu onstart={(choice) => (options = choice)} />
+  {/if}
 </main>
 
 <style>
