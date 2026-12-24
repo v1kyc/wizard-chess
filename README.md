@@ -34,11 +34,11 @@ Wizard Chess is at an early stage. The rules are in place and you can play again
 | Result shown in the middle of the board, for example "White won, by Checkmate" or "Draw by Stalemate" | Done |
 | Pawn promotion (always to a queen for you; the computer may choose another piece) | Done |
 | Computer opponent: Stockfish 19 in a Web Worker, you play white at a fixed level | Done |
+| New Game button | Done |
 | Promotion picker | Planned |
 | Choose your side and the difficulty (menu) | Planned |
 | Original piece art | Planned |
 | Film-style capture animations | Planned |
-| New Game button | Planned |
 | More languages | Planned |
 
 ## Roadmap
@@ -48,7 +48,7 @@ No dates are set.
 - [ ] Original piece art
 - [ ] Film-style capture animations
 - [ ] Promotion picker
-- [ ] New Game button
+- [x] New Game button
 - [ ] Menu: choose your side (needs a board flip) and one of five difficulty levels
 - [ ] More languages (UI strings live in `src/locales/en.json`)
 
