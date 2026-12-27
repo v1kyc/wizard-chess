@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-27
+
+### Added
+
+- File letters along the bottom of the board and rank numbers up the left side
+- Your own side is at the bottom of the board, so playing black flips it
+
 ## [0.11.0] - 2026-12-24
 
 ### Added
@@ -205,7 +212,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.11.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.12.0...HEAD
+[0.12.0]: https://github.com/v1kyc/wizard-chess/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/v1kyc/wizard-chess/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/v1kyc/wizard-chess/compare/v0.10.0...v0.10.1
 [0.10.0]: https://github.com/v1kyc/wizard-chess/compare/v0.9.2...v0.10.0
