@@ -1,13 +1,7 @@
 import { describe, it, expect } from 'vitest';
-import {
-  boardCentre,
-  pieceSlot,
-  boardSize,
-  squareCorners,
-  squareToXY,
-  xyToSquare,
-  rimLabel,
-} from '../src/game/board';
+import { boardCentre, boardSize, createBoard } from '../src/game/board';
+
+const { pieceSlot, squareCorners, squareToXY, xyToSquare, rimLabel } = createBoard('w');
 
 describe('board pixels', () => {
   it('squareCorners lists the four corners in drawing order', () => {
@@ -61,5 +55,27 @@ describe('board pixels', () => {
     expect(squareToXY('h1')).toEqual({ x: 960, y: 960 });
     const { x, y } = squareToXY('e4');
     expect(xyToSquare(x, y)).toBe('e4');
+  });
+});
+
+describe('board flipped for black', () => {
+  const black = createBoard('b');
+
+  it('puts h8 bottom left and a1 top right', () => {
+    expect(black.squareToXY('h8')).toEqual({ x: 64, y: 960 });
+    expect(black.squareToXY('a1')).toEqual({ x: 960, y: 64 });
+  });
+
+  it('round-trips pixels and squares', () => {
+    for (const square of ['a1', 'h8', 'e4'] as const) {
+      const { x, y } = black.squareToXY(square);
+      expect(black.xyToSquare(x, y)).toBe(square);
+    }
+    expect(black.xyToSquare(-1, 0)).toBeNull();
+    expect(black.xyToSquare(0, 1024)).toBeNull();
+  });
+
+  it('labels the new bottom row and left column', () => {
+    expect((['h8', 'a8', 'h1', 'a1'] as const).map(black.rimLabel)).toEqual(['H8', 'A', '1', '']);
   });
 });

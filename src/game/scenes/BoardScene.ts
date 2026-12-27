@@ -12,7 +12,7 @@ import {
   type Square,
 } from '../../chess';
 import { Engine, EnginePlayer } from '../../engine';
-import { boardCentre, pieceSlot, rimLabel, squareCorners, squareToXY, xyToSquare } from '../board';
+import { boardCentre, createBoard } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
 import { type Options } from '../../lib/options';
@@ -24,6 +24,7 @@ export class BoardScene extends Phaser.Scene {
   pieces!: Phaser.GameObjects.Container;
   hints!: Phaser.GameObjects.Graphics;
   statusText!: Phaser.GameObjects.Text;
+  board!: ReturnType<typeof createBoard>;
 
   pieceMap = new Map<Square, Phaser.GameObjects.Container>();
   selected: Square | null = null;
@@ -36,6 +37,7 @@ export class BoardScene extends Phaser.Scene {
 
   create(): void {
     const options: Options = this.registry.get('options');
+    this.board = createBoard(options.side);
     this.human = new HumanPlayer();
     const engine = Engine.get();
     const { skill, ms } = config.ai.levels[options.level];
@@ -62,10 +64,10 @@ export class BoardScene extends Phaser.Scene {
     const { light, dark } = config.board.squares;
     this.cameras.main.setBackgroundColor(bgColour);
 
-    const board = this.add.graphics();
+    const tiles = this.add.graphics();
     squares.forEach((square) => {
-      board.fillStyle(isLightSquare(square) ? light : dark);
-      board.fillPoints(this.squareToPoints(square), true);
+      tiles.fillStyle(isLightSquare(square) ? light : dark);
+      tiles.fillPoints(this.squareToPoints(square), true);
     });
     this.drawLabels();
     this.hints = this.add.graphics();
@@ -83,7 +85,7 @@ export class BoardScene extends Phaser.Scene {
     this.drawPieces();
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (this.gameState.isOver() || this.gameState.turn() !== options.side) return;
-      const square = xyToSquare(pointer.worldX, pointer.worldY);
+      const square = this.board.xyToSquare(pointer.worldX, pointer.worldY);
       if (!square) return;
       const from = this.selected;
 
@@ -118,7 +120,7 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   private slide(container: Phaser.GameObjects.Container, to: Square, onComplete?: () => void) {
-    const { x, y } = squareToXY(to);
+    const { x, y } = this.board.squareToXY(to);
     this.tweens.add({
       targets: container,
       x,
@@ -136,9 +138,9 @@ export class BoardScene extends Phaser.Scene {
     const { light, dark, size } = config.board.squares;
     const { fontSize, padding } = config.board.labels;
     squares.forEach((square) => {
-      const label = rimLabel(square);
+      const label = this.board.rimLabel(square);
       if (!label) return;
-      const corner = squareCorners(square)[2]; // bottom right
+      const corner = this.board.squareCorners(square)[2]; // bottom right
       // the other square colour, so the label stands out
       const colour = Phaser.Display.Color.IntegerToColor(isLightSquare(square) ? dark : light).rgba;
       this.add
@@ -150,7 +152,7 @@ export class BoardScene extends Phaser.Scene {
     });
   }
   private squareToPoints(square: Square): Phaser.Math.Vector2[] {
-    const corners = squareCorners(square);
+    const corners = this.board.squareCorners(square);
     return corners.map((corner) => new Phaser.Math.Vector2(corner.x, corner.y));
   }
   drawPieces(): void {
@@ -161,7 +163,7 @@ export class BoardScene extends Phaser.Scene {
 
     chessBoard.flat().forEach((piece) => {
       if (!piece) return;
-      const container = createPiece(this, piece, pieceSlot(piece.square));
+      const container = createPiece(this, piece, this.board.pieceSlot(piece.square));
       this.pieces.add(container);
       this.pieceMap.set(piece.square, container);
     });
