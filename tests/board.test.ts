@@ -6,6 +6,7 @@ import {
   squareCorners,
   squareToXY,
   xyToSquare,
+  rimLabel,
 } from '../src/game/board';
 
 describe('board pixels', () => {
@@ -42,6 +43,10 @@ describe('board pixels', () => {
     expect(xyToSquare(1023, 1023)).toBe('h1');
     expect(xyToSquare(1023, 1)).toBe('h8');
     expect(xyToSquare(1, 1023)).toBe('a1');
+  });
+
+  it('labels only the bottom row and the left column', () => {
+    expect(['a1', 'h1', 'a8', 'e4'].map((s) => rimLabel(s as 'a1'))).toEqual(['A1', 'H', '8', '']);
   });
 
   it('returns null off the board', () => {

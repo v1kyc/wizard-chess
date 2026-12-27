@@ -38,6 +38,14 @@ export function boardCentre() {
   return { x: width / 2, y: height / 2 };
 }
 
+/** File letter on the bottom row, rank number on the left column; a1 gets both. */
+export function rimLabel(square: Square): string {
+  const { x, y } = squareToXY(square);
+  const file = y > boardSize().height - squareSize ? square[0].toUpperCase() : '';
+  const rank = x < squareSize ? square[1] : '';
+  return file + rank;
+}
+
 export function xyToSquare(x: number, y: number): Square | null {
   return cellToSquare(Math.floor(y / squareSize), Math.floor(x / squareSize));
 }

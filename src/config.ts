@@ -6,6 +6,10 @@ export const config = {
       light: 0xefefef,
       dark: 0x090909,
     },
+    labels: {
+      fontSize: 0.18, // fraction of a square
+      padding: 0.05,
+    },
     hints: {
       colour: 0x777777,
       alpha: 0.7,

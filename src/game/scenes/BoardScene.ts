@@ -12,7 +12,7 @@ import {
   type Square,
 } from '../../chess';
 import { Engine, EnginePlayer } from '../../engine';
-import { boardCentre, pieceSlot, squareCorners, squareToXY, xyToSquare } from '../board';
+import { boardCentre, pieceSlot, rimLabel, squareCorners, squareToXY, xyToSquare } from '../board';
 import { createPiece } from '../pieces';
 import { t, loadLocale } from '../../lib/i18n';
 import { type Options } from '../../lib/options';
@@ -67,6 +67,7 @@ export class BoardScene extends Phaser.Scene {
       board.fillStyle(isLightSquare(square) ? light : dark);
       board.fillPoints(this.squareToPoints(square), true);
     });
+    this.drawLabels();
     this.hints = this.add.graphics();
     this.pieces = this.add.container();
     const centre = boardCentre();
@@ -130,6 +131,23 @@ export class BoardScene extends Phaser.Scene {
   setSelected(square: Square | null): void {
     this.selected = square;
     this.drawHints();
+  }
+  private drawLabels(): void {
+    const { light, dark, size } = config.board.squares;
+    const { fontSize, padding } = config.board.labels;
+    squares.forEach((square) => {
+      const label = rimLabel(square);
+      if (!label) return;
+      const corner = squareCorners(square)[2]; // bottom right
+      // the other square colour, so the label stands out
+      const colour = Phaser.Display.Color.IntegerToColor(isLightSquare(square) ? dark : light).rgba;
+      this.add
+        .text(corner.x - size * padding, corner.y - size * padding, label, {
+          font: `bold ${size * fontSize}px Arial`,
+          color: colour,
+        })
+        .setOrigin(1);
+    });
   }
   private squareToPoints(square: Square): Phaser.Math.Vector2[] {
     const corners = squareCorners(square);
