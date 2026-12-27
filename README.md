@@ -19,13 +19,13 @@
 
 ---
 
-Wizard Chess is at an early stage. The rules are in place and you can play against the computer, choosing your side and one of five levels, but the pieces are still placeholders (coloured circles with a letter). The board is not flipped when you play black, and there is no sound yet.
+Wizard Chess is at an early stage. The rules are in place and you can play against the computer, choosing your side and one of five levels, but the pieces are still placeholders (coloured circles with a letter). There is no sound yet.
 
 ## What works today
 
 | Feature | Status |
 | --- | --- |
-| 8x8 board that scales to fit the window | Done |
+| 8x8 board that scales to fit the window, labelled, with your side at the bottom | Done |
 | Click a piece, then a target square, to move | Done |
 | Only the side to move can be selected; illegal moves are ignored | Done |
 | Legal target squares are tinted; the selected square gets a border | Done |
@@ -50,7 +50,7 @@ No dates are set.
 - [ ] Promotion picker
 - [x] New Game button
 - [x] Menu: choose your side and one of five difficulty levels
-- [ ] Flip the board when you play black
+- [x] Flip the board when you play black
 - [ ] More languages (UI strings live in `src/locales/en.json`)
 
 ## Built with
