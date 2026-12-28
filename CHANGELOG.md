@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-28
+
+### Added
+
+- Side panel next to the board (below it on upright screens) showing your opponent with a placeholder portrait from placehold.co
+- Level names: Novice, Squire, Knight, Mage, Archmage
+
+### Changed
+
+- The button that restarts the game is now called Restart; New Game goes back to the start menu
+
 ## [0.12.0] - 2026-12-27
 
 ### Added
@@ -212,7 +223,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.12.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.13.0...HEAD
+[0.13.0]: https://github.com/v1kyc/wizard-chess/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/v1kyc/wizard-chess/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/v1kyc/wizard-chess/compare/v0.10.1...v0.11.0
 [0.10.1]: https://github.com/v1kyc/wizard-chess/compare/v0.10.0...v0.10.1
