@@ -6,8 +6,9 @@
   import { t, loadLocale } from './i18n';
   import { config } from '../config';
   import type { Options } from './options';
+  import { stringToColour } from './helpers';
 
-  let { options }: { options: Options } = $props();
+  let { options, onexit }: { options: Options; onexit: () => void } = $props();
   let canvasDiv: HTMLDivElement;
   let game: Phaser.Game | null = null;
 
@@ -36,23 +37,94 @@
   });
 
   const locale = loadLocale(config.locale.default);
+  const nameString = $derived(t(locale, config.ai.levels[options.level].key));
 
-  function newGame() {
+  function reset() {
     game?.scene.getScene('BoardScene').scene.restart();
   }
 </script>
 
-<button onclick={newGame}>{t(locale, 'game.new')}</button>
-<div bind:this={canvasDiv}></div>
+<div class="layout">
+  <div bind:this={canvasDiv} class="board"></div>
+  <aside>
+    <section>
+      <img
+        src="https://placehold.co/256x256/{stringToColour(
+          nameString,
+        )}/white?text={encodeURIComponent(nameString)}"
+        alt={nameString}
+        width="256"
+        height="256"
+      />
+      <i>{nameString}</i>
+    </section>
+    <section class="menu">
+      <button onclick={reset}>{t(locale, 'game.reset')}</button>
+      <button onclick={onexit}>{t(locale, 'game.new')}</button>
+    </section>
+  </aside>
+</div>
 
 <style>
-  div {
+  .layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+
     width: 100%;
-    flex: 1;
-    min-height: 0;
+    height: 100%;
+  }
+  .board {
+    height: 90%;
+    aspect-ratio: 1;
+    min-width: 0;
   }
   /* an inline canvas leaves a gap below it, which makes the page scroll */
-  div :global(canvas) {
+  .board :global(canvas) {
     display: block;
+  }
+  aside {
+    width: 16rem;
+    height: 90%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 2px solid #666;
+    border-radius: 2px;
+  }
+  .menu {
+    flex-direction: row;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  @media (orientation: portrait) {
+    .layout {
+      flex-direction: column;
+    }
+    .board {
+      height: auto;
+      width: 95%;
+    }
+    aside {
+      width: 95%;
+      height: auto;
+      flex-direction: row;
+      justify-content: center;
+      gap: 1rem;
+    }
+    img {
+      width: 6rem;
+    }
   }
 </style>

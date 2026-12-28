@@ -54,7 +54,12 @@ export class BoardScene extends Phaser.Scene {
       },
     );
     this.gameState = this.match.state;
-    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.match.stop());
+    const { SHUTDOWN, DESTROY } = Phaser.Scenes.Events;
+    const stop = () => {
+      this.match.stop();
+      this.events.off(SHUTDOWN, stop).off(DESTROY, stop);
+    };
+    this.events.once(SHUTDOWN, stop).once(DESTROY, stop);
     this.selected = null;
 
     this.locale = loadLocale(config.locale.default);

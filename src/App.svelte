@@ -7,7 +7,7 @@
 
 <main>
   {#if options}
-    <GameCanvas {options} />
+    <GameCanvas {options} onexit={() => (options = null)} />
   {:else}
     <StartMenu onstart={(choice) => (options = choice)} />
   {/if}

@@ -28,11 +28,11 @@ export const config = {
   },
   ai: {
     levels: [
-      { key: 'level1', skill: 0, ms: 100 },
-      { key: 'level2', skill: 4, ms: 300 },
-      { key: 'level3', skill: 10, ms: 400 },
-      { key: 'level4', skill: 14, ms: 600 },
-      { key: 'level5', skill: 20, ms: 750 },
+      { key: 'level.level1', skill: 0, ms: 100 },
+      { key: 'level.level2', skill: 4, ms: 300 },
+      { key: 'level.level3', skill: 10, ms: 400 },
+      { key: 'level.level4', skill: 14, ms: 600 },
+      { key: 'level.level5', skill: 20, ms: 750 },
     ],
   },
   locale: {
