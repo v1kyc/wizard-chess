@@ -34,7 +34,7 @@ Wizard Chess is at an early stage. The rules are in place and you can play again
 | Result shown in the middle of the board, for example "White won, by Checkmate" or "Draw by Stalemate" | Done |
 | Pawn promotion (always to a queen for you; the computer may choose another piece) | Done |
 | Computer opponent: Stockfish 19 in a Web Worker, five difficulty levels | Done |
-| New Game button | Done |
+| Side panel: your opponent, Restart, and New Game to go back to the menu | Done |
 | Promotion picker | Planned |
 | Start menu: choose your side and the difficulty | Done |
 | Original piece art | Planned |
@@ -99,7 +99,7 @@ src/engine/              engine.ts (Stockfish worker wrapper), engine-player.ts,
 src/game/                board.ts (pixel geometry), pieces.ts (piece factory),
                          scenes/BoardScene.ts
 src/lib/                 StartMenu.svelte, GameCanvas.svelte (Phaser canvas wrapper),
-                         options.ts (menu choice type), i18n.ts
+                         options.ts (menu choice type), helpers.ts, i18n.ts
 src/locales/en.json      UI strings
 tests/                   Vitest tests
 public/assets/           board/ and sprites/ (empty, for art)
