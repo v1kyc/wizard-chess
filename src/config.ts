@@ -1,6 +1,6 @@
 export const config = {
   board: {
-    bgColour: '#2d2d2d',
+    bgColor: '#2d2d2d',
     squares: {
       size: 128,
       light: 0xefefef,
@@ -11,7 +11,7 @@ export const config = {
       padding: 0.05,
     },
     hints: {
-      colour: 0x777777,
+      color: 0x777777,
       alpha: 0.7,
       border: 6,
     },

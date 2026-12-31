@@ -7,7 +7,6 @@ import {
   castlingRook,
   isLightSquare,
   squares,
-  type Color,
   type MoveResult,
   type Square,
 } from '../../chess';
@@ -65,9 +64,9 @@ export class BoardScene extends Phaser.Scene {
     this.locale = loadLocale(config.locale.default);
 
     // BOARD
-    const { bgColour } = config.board;
+    const { bgColor } = config.board;
     const { light, dark } = config.board.squares;
-    this.cameras.main.setBackgroundColor(bgColour);
+    this.cameras.main.setBackgroundColor(bgColor);
 
     const tiles = this.add.graphics();
     squares.forEach((square) => {
@@ -147,11 +146,11 @@ export class BoardScene extends Phaser.Scene {
       if (!label) return;
       const corner = this.board.squareCorners(square)[2]; // bottom right
       // the other square colour, so the label stands out
-      const colour = Phaser.Display.Color.IntegerToColor(isLightSquare(square) ? dark : light).rgba;
+      const color = Phaser.Display.Color.IntegerToColor(isLightSquare(square) ? dark : light).rgba;
       this.add
         .text(corner.x - size * padding, corner.y - size * padding, label, {
           font: `bold ${size * fontSize}px Arial`,
-          color: colour,
+          color,
         })
         .setOrigin(1);
     });
@@ -177,11 +176,11 @@ export class BoardScene extends Phaser.Scene {
     this.hints.clear();
     if (!this.selected) return;
     const hintCfg = config.board.hints;
-    this.hints.fillStyle(hintCfg.colour, hintCfg.alpha);
+    this.hints.fillStyle(hintCfg.color, hintCfg.alpha);
     this.gameState.legalTargets(this.selected).forEach((square) => {
       this.hints.fillPoints(this.squareToPoints(square), true);
     });
-    this.hints.lineStyle(hintCfg.border, hintCfg.colour);
+    this.hints.lineStyle(hintCfg.border, hintCfg.color);
     this.hints.strokePoints(this.squareToPoints(this.selected), true);
   }
   drawStatus(): void {

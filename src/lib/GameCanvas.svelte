@@ -6,7 +6,7 @@
   import { t, loadLocale } from './i18n';
   import { config } from '../config';
   import type { Options } from './options';
-  import { stringToColour } from './helpers';
+  import { stringToColor } from './helpers';
 
   let { options, onexit }: { options: Options; onexit: () => void } = $props();
   let canvasDiv: HTMLDivElement;
@@ -49,7 +49,7 @@
   <aside>
     <section>
       <img
-        src="https://placehold.co/256x256/{stringToColour(
+        src="https://placehold.co/256x256/{stringToColor(
           nameString,
         )}/white?text={encodeURIComponent(nameString)}"
         alt={nameString}
