@@ -6,6 +6,7 @@ export class Engine {
   }
   private worker: Worker;
   private ready: Promise<void>;
+  private dead: Error | null = null;
   private waiters: Waiter[] = [];
   private lastSearch: Promise<unknown> = Promise.resolve();
   private moveTime = 500;
@@ -21,8 +22,7 @@ export class Engine {
       this.worker.onerror = (e) => {
         const error = new Error(`Engine worker failed: ${e.message}`);
         reject(error);
-        this.waiters.forEach((w) => w.fail(error));
-        this.waiters = [];
+        this.terminate(error);
       };
       this.init().then(resolve, reject);
     });
@@ -63,6 +63,14 @@ export class Engine {
   public stop() {
     this.send('stop');
   }
+  private terminate(error: Error) {
+    if (this.dead) return;
+    Engine.instance = null;
+    this.dead = error;
+    this.worker.terminate();
+    this.waiters.forEach((w) => w.fail(error));
+    this.waiters = [];
+  }
   private async search(fen: string, ms: number): Promise<string> {
     await this.ready;
     const reply = this.waitFor((line) => line.startsWith('bestmove'));
@@ -74,6 +82,7 @@ export class Engine {
     this.worker.postMessage(msg);
   }
   private waitFor(test: (line: string) => boolean): Promise<string> {
+    if (this.dead) return Promise.reject(this.dead);
     return new Promise((resolve, reject) => {
       const waiter: Waiter = {
         line: (line) => {
@@ -88,8 +97,7 @@ export class Engine {
         },
       };
       const timer = setTimeout(() => {
-        this.waiters = this.waiters.filter((w) => w !== waiter);
-        waiter.fail(new Error('The Engine timed out'));
+        this.terminate(new Error('The Engine timed out'));
       }, 30_000);
       this.waiters.push(waiter);
     });
