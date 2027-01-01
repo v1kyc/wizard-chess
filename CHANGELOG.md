@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.13.1] - 2027-01-01
+
+### Fixed
+
+- A message appears next to the board when the computer opponent fails, instead of the game freezing silently
+- Restart starts a fresh engine after one has crashed or stopped answering
+
 ## [0.13.0] - 2026-12-28
 
 ### Added
@@ -223,7 +230,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 8×8 board drawn in Phaser, scaled to fit the window
 - Placeholder pieces for the starting position from chess.js
 
-[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.13.0...HEAD
+[Unreleased]: https://github.com/v1kyc/wizard-chess/compare/v0.13.1...HEAD
+[0.13.1]: https://github.com/v1kyc/wizard-chess/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/v1kyc/wizard-chess/compare/v0.12.0...v0.13.0
 [0.12.0]: https://github.com/v1kyc/wizard-chess/compare/v0.11.0...v0.12.0
 [0.11.0]: https://github.com/v1kyc/wizard-chess/compare/v0.10.1...v0.11.0
