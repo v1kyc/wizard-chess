@@ -7,6 +7,7 @@ class FakeWorker {
   onmessage: ((e: { data: string }) => void) | null = null;
   onerror: ((e: { message: string }) => void) | null = null;
   private goCount = 0;
+  terminate(): void {}
   postMessage(command: string): void {
     sent.push(command);
     if (command === 'uci') this.emit('uciok');
@@ -25,6 +26,7 @@ class BrokenWorker {
     setTimeout(() => this.onerror?.({ message: 'not found' }), 0);
   }
   postMessage(): void {}
+  terminate(): void {}
 }
 
 // Loads fine but never answers a search.
@@ -118,6 +120,18 @@ describe('Engine', () => {
     const result = expect(engine.bestMove('some fen')).rejects.toThrow('timed out');
     await vi.advanceTimersByTimeAsync(31_000); // startup takes a few ms first
     await result;
+  });
+
+  it('hands out a fresh engine after the old one dies', async () => {
+    const dead = await freshEngine(DyingWorker);
+    await expect(dead.bestMove('some fen')).rejects.toThrow('crashed');
+    await expect(dead.bestMove('some fen')).rejects.toThrow('crashed');
+
+    vi.stubGlobal('Worker', FakeWorker);
+    const { Engine } = await import('../src/engine/engine');
+    const next = Engine.get();
+    expect(next).not.toBe(dead);
+    expect(await next.bestMove('some fen')).toMatch(/^bestmove/);
   });
 
   it('rejects instead of hanging when the worker fails to load', async () => {
