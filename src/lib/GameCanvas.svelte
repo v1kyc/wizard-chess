@@ -29,6 +29,7 @@
         preBoot: (game) => game.registry.set('options', options),
       },
     });
+    game.events.on('game-error', () => (failed = true));
   });
 
   onDestroy(() => {
@@ -36,10 +37,13 @@
     game = null;
   });
 
+  let failed = $state(false);
+
   const locale = loadLocale(config.locale.default);
   const nameString = $derived(t(locale, config.ai.levels[options.level].key));
 
   function reset() {
+    failed = false;
     game?.scene.getScene('BoardScene').scene.restart();
   }
 </script>
@@ -57,6 +61,9 @@
         height="256"
       />
       <i>{nameString}</i>
+      {#if failed}
+        <p role="alert">{t(locale, 'game.error')}</p>
+      {/if}
     </section>
     <section class="menu">
       <button onclick={reset}>{t(locale, 'game.reset')}</button>

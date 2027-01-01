@@ -38,10 +38,17 @@ export class BoardScene extends Phaser.Scene {
     const options: Options = this.registry.get('options');
     this.board = createBoard(options.side);
     this.human = new HumanPlayer();
+
+    let active = true;
+    const onFail = (error: unknown) => {
+      console.error(error);
+      if (active) this.game.events.emit('game-error');
+    };
+
     const engine = Engine.get();
     const { skill, ms } = config.ai.levels[options.level];
-    engine.newGame().catch((error) => console.error(error));
-    engine.setLevel(skill, ms).catch((error) => console.error(error));
+    engine.newGame().catch(onFail);
+    engine.setLevel(skill, ms).catch(onFail);
     const computer = new EnginePlayer(engine);
     this.match = new Match(
       options.side === 'w' ? this.human : computer,
@@ -49,7 +56,7 @@ export class BoardScene extends Phaser.Scene {
       {
         onMove: (result) => this.animate(result),
         onEnd: () => this.drawStatus(),
-        onError: (error) => console.error(error),
+        onError: onFail,
       },
     );
     this.gameState = this.match.state;
@@ -57,6 +64,7 @@ export class BoardScene extends Phaser.Scene {
     const stop = () => {
       this.match.stop();
       this.events.off(SHUTDOWN, stop).off(DESTROY, stop);
+      active = false;
     };
     this.events.once(SHUTDOWN, stop).once(DESTROY, stop);
     this.selected = null;
